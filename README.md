@@ -93,8 +93,9 @@ The analysis runs on top of the Gold layer and is organized as numbered, read-on
 | [`03_repeat_purchasing.sql`](analysis/03_repeat_purchasing.sql) | Repeat purchasing: second order within 90 / 180 / 365 days by first-order cohort and class, time to the second order, and whether the 2013 orders without a Bike are first orders or follow-on orders of Bike customers. |
 | [`04_revenue_concentration.sql`](analysis/04_revenue_concentration.sql) | Revenue concentration: the share of revenue of the top 1 / 5 / 10 / 20% of customers by year and inside the Bike and No bikes customer groups, the largest products and the category shares, with a sensitivity to ties. |
 | [`05_geography.sql`](analysis/05_geography.sql) | Geography: customers, orders and revenue by country and year, the AOV change inside each country next to the total, the 2013 order classes and customer groups by country, and a price-list consistency check (not a currency test). |
+| [`06_demographics.sql`](analysis/06_demographics.sql) | Demographics: customers by gender, marital status and age at first order, the share of Bike customers by attribute within each country, and the 2013 AOV by gender and marital status within each customer group and country. |
 
-Planned lines of analysis, written as questions in [`analysis/questions.md`](analysis/questions.md): customer demographics, RFM segmentation, and composition by category and product.
+Planned lines of analysis, written as questions in [`analysis/questions.md`](analysis/questions.md): RFM segmentation, and composition by category and product.
 
 Results and their interpretation are recorded in [`analysis/findings.md`](analysis/findings.md), which separates direct observations, inferences, hypotheses, uncertainty and questions that need additional data.
 
@@ -104,7 +105,7 @@ Each script is run with [`scripts/run_analysis.ps1`](scripts/run_analysis.ps1), 
 scripts\run_analysis.ps1 -Script analysis\01_revenue_trends.sql -DatabaseName DataWarehouse_Test
 ```
 
-The analytical conventions that come out of the data profiling (analysis window, order dating, the meaning of `create_date`, repeat-purchase cohorts, order classes by product category, repeat-purchase sequence rules, customer groups by Bike purchase, country attribution) are recorded in decision 7 of [`docs/decisions.md`](docs/decisions.md). None of them changes Silver or Gold.
+The analytical conventions that come out of the data profiling (analysis window, order dating, the meaning of `create_date`, repeat-purchase cohorts, order classes by product category, repeat-purchase sequence rules, customer groups by Bike purchase, country attribution, gender not available) are recorded in decision 7 of [`docs/decisions.md`](docs/decisions.md). None of them changes Silver or Gold.
 
 ## Reproducible rebuild
 
@@ -206,6 +207,7 @@ data-warehouse-project/
 │   ├── 03_repeat_purchasing.sql
 │   ├── 04_revenue_concentration.sql
 │   ├── 05_geography.sql
+│   ├── 06_demographics.sql
 │   ├── questions.md
 │   ├── findings.md
 │   └── output/
