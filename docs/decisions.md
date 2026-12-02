@@ -310,6 +310,8 @@ These decisions come from profiling `gold` before the analysis phase (`analysis/
 
 **Justification** Excluding or correcting the dates would silently change the customer base. Showing the band with an explicit flag keeps the data intact while stopping a reader from treating that band as a real age segment.
 
+**Revised in Q6.** By exact age (completed years) at the first order, the 15 customers are 89 to 97: 13 are 90 or older and 2 are 89. "90–97" above holds only as a difference of calendar years, whose minimum is 90. No other customer is 90 or older; the others are 24 to 88 (Q6 section A1b, [`analysis/output/06_demographics.txt`](../analysis/output/06_demographics.txt)). The flag band is therefore defined by the birthdate (before 1924-01-01), not by the computed age, and it is labelled `birthdate before 1924 (data-quality flag)`, so that it holds exactly these 15 customers as the decision intends. The `Unknown` band remains customers with no birthdate (16). The 2 customers with no dated order have no first-order date and form a separate `No dated order` row (Q6 plan, [`analysis/06_plan.md`](../analysis/06_plan.md)). The text above is kept as first written.
+
 ### 7.4 Meaning of `create_date`
 
 **Observed.** `dim_customers.create_date` ranges from 2025-10-06 to 2026-01-27 (114 distinct dates), more than eleven years after the last order (2014-01-28).
@@ -393,6 +395,14 @@ The group uses the whole data, so a customer's group in one year can rest on an 
 * Across countries, only customer and order shares are read. Revenue shares and AOV levels across countries are printed with the flag "comparable only if amounts are in one currency, which the data cannot show". A within-country AOV change is read assuming that the country's amounts are in one unit over time.
 
 **Justification** The dimension has no history, so any other attribution would need an assumption the data cannot test. Keeping `N/A` visible avoids moving 337 customers into a country by guess. Writing the reading rule before the run avoids choosing it after seeing which countries differ.
+
+### 7.12 Gender not available
+
+**Observed.** In `gold.dim_customers`, `gender` is taken from CRM and, when CRM has `n/a`, from ERP (decision 3, `scripts/gold/ddl.sql`). 15 customers have no value in either source. The stored value is `'n/a'`; the Q0 profile (`analysis/output/00_data_profile.txt`) and the analyses report it as `N/A`. Of the 15, 11 are Bike customers and 4 No bikes customers (7.10), and 7 are active in 2013 (Q6 section A1, `analysis/output/06_demographics.txt`).
+
+**Decision.** For analyses by gender, `N/A` is its own category. It is never imputed (not from the first name, marital status or any other attribute), it is printed in every table by gender, and it stays in every total. It is too small to interpret and is never compared with Female or Male.
+
+**Justification.** Imputing gender would add an assumption the data cannot test and would move 15 customers into a group by guess. Keeping the category visible, as with country `N/A` (7.11), lets every table reconcile with the customer total.
 
 ---
 

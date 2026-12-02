@@ -505,3 +505,147 @@ Reading rules used below (declared in the plan before the run).
 
 * Documentation of the currency, or of the price list by country, with effective dates, to know whether amounts can be compared across countries and whether the 2011-2012 price differences of section D are by country or by date.
 * The country at the time of each order (or a ship-to country), to know whether the customer's recorded country is the country of the orders.
+
+---
+
+## Q6. How do customers compare by gender, marital status and age at first order in the share that are Bike customers, within each country, and how does order value compare by gender and marital status within each customer group and country?
+
+Source: [`06_demographics.sql`](06_demographics.sql), output in [`output/06_demographics.txt`](output/06_demographics.txt), plan in [`06_plan.md`](06_plan.md). Sections are cited by letter. Section E reconciles to the control totals (all 36 checks `OK`: 60,398 lines, 27,659 orders, revenue 29,356,250, units 60,423, 18,484 customers, all after the join to `gold.dim_customers`; `customer_key` is one-to-one with `customer_id`; the gender, marital-status and age-band partitions add to 18,484 over the whole data and to 17,427 among the customers active in 2013; the customer groups are 9,132 + 9,352 = 18,484 with none in both; 2013 orders 21,287 and revenue 16,349,836 in the gender and in the marital-status partitions). Customer groups are [decision 7.10](../docs/decisions.md#710-customer-groups-by-bike-purchase), country attribution [decision 7.11](../docs/decisions.md#711-country-attribution), gender `N/A` [decision 7.12](../docs/decisions.md#712-gender-not-available), and the birthdate conventions [decision 7.3](../docs/decisions.md#73-suspicious-historical-birthdates). Decision 7.3 still describes the 15 customers as "90–97 years old at their first order" and labels their band `90+ (data-quality flag)`; Q6 section A1b shows 2 of them are 89 by exact age (observation 2), so the band here is defined by the birthdate and labelled `birthdate before 1924 (data-quality flag)`, as the Q6 plan sets. Decision 7.3 is to be revised after Q6, citing section A1b.
+
+Reading rules used below (declared in the plan before the run).
+
+* **Within one named country only.** Every comparison is read inside one of the six named countries. Rows pooled across countries (`ALL COUNTRIES`) are printed as context and not read. Country `N/A` is printed, is not a country, and is not counted in n.
+* **Seen before the plan.** The pooled whole-data split of each attribute by customer group (gender, marital status, decade of age, all countries together) was counted before the plan was written, and the age bands were chosen after seeing it (plan section 2). The pooled whole-data Bike shares below are therefore context only, not a new result. The by-country reading, the 2013-active basis and section D are new.
+* **"k of n + range".** For each pair (Female vs Male; Married vs Single; adjacent age bands), the difference is the second value minus the first. "k of n" counts the named countries where both cells pass the minimum; next to it is the range across those countries of the absolute difference (percentage points, Bike share only) and of the relative difference. For AOV the absolute difference is printed per country but not summarized across countries, because amounts may be in different currencies (7.11).
+* **Minimum sizes.** A Bike-share cell needs at least 100 customers; an AOV cell at least 100 orders and 100 customers. The "most" rule (4 or more of the six named countries failing) did not apply to any gender or marital-status comparison: all have n = 6 (sections B3 and D3). The only age pair with 4 or more named countries failing the minimum is 60-69 vs 70-89, n = 1 on each basis (5 countries fail); it is "not summarized", with no stop, as the plan set.
+* **Printed, not read.** AOV by age band, revenue per customer, and every pooled row. The rows `birthdate before 1924 (data-quality flag)`, `Unknown: no birthdate`, `No dated order` and gender `N/A` are printed and never interpreted.
+* Differences are described, not tested: the data are the population of this extract, and no threshold for "different" is used.
+
+### Observations
+
+1. **Customers by attribute (section A1).** Whole data and customers active in 2013, by customer group.
+
+   | Attribute value | Customers | Bike / No bikes | Active in 2013 | Bike / No bikes (2013 active) |
+   |---|---|---|---|---|
+   | Female | 9,128 | 4,594 / 4,534 | 8,597 | 4,325 / 4,272 |
+   | Male | 9,341 | 4,527 / 4,814 | 8,823 | 4,254 / 4,569 |
+   | Gender `N/A` (7.12; not interpreted) | 15 | 11 / 4 | 7 | 4 / 3 |
+   | Married | 10,011 | 4,651 / 5,360 | 9,479 | 4,394 / 5,085 |
+   | Single | 8,473 | 4,481 / 3,992 | 7,948 | 4,189 / 3,759 |
+   | under 30 | 1,670 | 968 / 702 | 1,572 | 901 / 671 |
+   | 30-39 | 6,503 | 3,540 / 2,963 | 6,122 | 3,314 / 2,808 |
+   | 40-49 | 5,104 | 2,619 / 2,485 | 4,813 | 2,464 / 2,349 |
+   | 50-59 | 3,144 | 1,347 / 1,797 | 2,965 | 1,266 / 1,699 |
+   | 60-69 | 1,633 | 579 / 1,054 | 1,548 | 559 / 989 |
+   | 70-89 | 397 | 69 / 328 | 376 | 69 / 307 |
+   | `birthdate before 1924 (data-quality flag)` (not interpreted) | 15 | 0 / 15 | 15 | 0 / 15 |
+   | `Unknown: no birthdate` (not interpreted) | 16 | 10 / 6 | 16 | 10 / 6 |
+   | `No dated order` (not interpreted) | 2 | 0 / 2 | 0 | 0 / 0 |
+
+   Each attribute adds to 18,484 customers (9,132 Bike, 9,352 No bikes) and to 17,427 active in 2013 (8,583 / 8,844). In 2011 and 2012 every active customer of every attribute value is a Bike customer (2,216 and 3,255 in total; section A1, `active_2011_bike` and `active_2012_bike` equal the active counts in every row).
+
+2. **Exact age at first order of the flag band (section A1b).** The 15 customers with a birthdate before 1924 are 89 to 97 by exact age at their first order: 13 are 90 or older and 2 are 89. As a difference of calendar years the youngest is 90. All 18,451 other customers with a birthdate and a dated order are 24 to 88, so none of them is 90 or older (section E, check `OK`).
+
+3. **Pooled whole-data Bike share (section B1, `ALL COUNTRIES` rows; seen before the plan; context, not read).** Female 50.3%, Male 48.5%; Married 46.5%, Single 52.9%; under 30 58.0%, 30-39 54.4%, 40-49 51.3%, 50-59 42.8%, 60-69 35.5%, 70-89 17.4%.
+
+4. **Gender, Bike share within each named country (sections B2, B3).** Difference = Male minus Female.
+
+   | Country | Whole data: Female / Male (difference, pp) | Active in 2013: Female / Male (difference, pp) |
+   |---|---|---|
+   | Australia | 60.7% / 59.3% (−1.4) | 61.4% / 60.0% (−1.4) |
+   | Canada | 43.5% / 40.0% (−3.5) | 38.3% / 35.0% (−3.3) |
+   | France | 43.1% / 47.0% (+3.9) | 43.3% / 47.1% (+3.8) |
+   | Germany | 54.0% / 47.5% (−6.4) | 55.3% / 48.9% (−6.4) |
+   | United Kingdom | 53.6% / 54.0% (+0.4) | 55.0% / 54.6% (−0.3) |
+   | United States | 46.5% / 44.6% (−2.0) | 45.9% / 43.6% (−2.4) |
+
+   Whole data: the Bike share is higher for Female in 4 of 6 countries and for Male in 2 of 6 (France, United Kingdom); differences −6.4 to +3.9 points, relative −11.9% to +9.0%. Active in 2013: higher for Female in 5 of 6 and for Male in 1 of 6 (France); differences −6.4 to +3.8 points, relative −11.5% to +8.8%. The United Kingdom changes side between the two bases, with differences of +0.4 and −0.3 points. Differences are printed from unrounded shares, so they can differ by 0.1 from the difference of the rounded shares (Germany, 47.5 − 54.0 = −6.5 against −6.4 printed).
+
+5. **Marital status, Bike share within each named country (sections B2, B3).** Difference = Single minus Married.
+
+   | Country | Whole data: Married / Single (difference, pp) | Active in 2013: Married / Single (difference, pp) |
+   |---|---|---|
+   | Australia | 52.1% / 69.1% (+17.0) | 52.9% / 69.6% (+16.7) |
+   | Canada | 39.0% / 45.5% (+6.6) | 34.3% / 39.8% (+5.4) |
+   | France | 48.1% / 42.7% (−5.4) | 49.0% / 42.0% (−7.0) |
+   | Germany | 51.3% / 50.3% (−1.1) | 52.5% / 51.5% (−1.0) |
+   | United Kingdom | 55.1% / 52.6% (−2.5) | 55.9% / 53.7% (−2.3) |
+   | United States | 42.5% / 49.5% (+7.0) | 41.8% / 48.7% (+6.9) |
+
+   The Bike share is higher for Single in 3 of 6 countries (Australia, Canada, United States) and for Married in 3 of 6 (France, Germany, United Kingdom), over the whole data and among the 2013-active customers. Whole data: −5.4 to +17.0 points, relative −11.2% to +32.7%. Active in 2013: −7.0 to +16.7 points, relative −14.2% to +31.6%.
+
+6. **Age, adjacent bands, Bike share within each named country (section B3; per-country figures in B2).** Difference = older band minus younger band. "Younger higher" counts the countries where the older band has the lower Bike share.
+
+   | Pair | Basis | n | Younger higher | Older higher | Difference (pp) | Relative difference |
+   |---|---|---|---|---|---|---|
+   | under 30 vs 30-39 | whole data | 6 | 2 | 4 | −20.7 to +21.4 | −25.1% to +51.9% |
+   | under 30 vs 30-39 | active in 2013 | 6 | 2 | 4 | −20.5 to +22.6 | −24.7% to +54.4% |
+   | 30-39 vs 40-49 | whole data | 6 | 4 | 2 | −9.6 to +6.6 | −15.6% to +12.5% |
+   | 30-39 vs 40-49 | active in 2013 | 6 | 3 | 3 | −9.7 to +7.0 | −15.6% to +12.9% |
+   | 40-49 vs 50-59 | whole data | 6 | 5 | 1 | −20.6 to +9.3 | −34.5% to +17.9% |
+   | 40-49 vs 50-59 | active in 2013 | 6 | 5 | 1 | −20.3 to +9.7 | −33.3% to +18.5% |
+   | 50-59 vs 60-69 | whole data | 6 | 4 | 2 | −16.2 to +4.7 | −38.3% to +12.1% |
+   | 50-59 vs 60-69 | active in 2013 | 6 | 5 | 1 | −16.1 to +6.0 | −34.2% to +14.7% |
+   | 60-69 vs 70-89 | whole data | 1 | 1 | 0 | not summarized | not summarized |
+   | 60-69 vs 70-89 | active in 2013 | 1 | 1 | 0 | not summarized | not summarized |
+
+   * **40-49 vs 50-59:** the older band has the lower Bike share in 5 of 6 countries over the whole data and 5 of 6 among the 2013-active customers; the exception is Australia (+9.3 points whole data, +9.7 in 2013). The smallest difference is Canada (−1.1 points whole data, −0.2 in 2013).
+   * **50-59 vs 60-69:** the older band has the lower Bike share in 4 of 6 countries over the whole data (higher in Germany, +4.7, and the United Kingdom, +0.1) and in 5 of 6 among the 2013-active customers (higher in Germany, +6.0; the United Kingdom is −0.8).
+   * **under 30 vs 30-39:** the younger band has the higher Bike share in 2 of 6 countries (Australia, Germany) and the older band in 4 of 6, over the whole data and among the 2013-active customers, with differences from −20.7 to +21.4 points (whole data). **30-39 vs 40-49:** the younger band is higher in 4 of 6 (whole data) and 3 of 6 (2013). Over the whole data, the direction with more countries is not the same in these two pairs (on the 2013 basis 30-39 vs 40-49 is 3 and 3).
+   * **60-69 vs 70-89 is not summarized** (n = 1): the 70-89 band has fewer than 100 customers in every named country except the United States (204 whole data, 193 active in 2013; section B1).
+
+7. **Country composition by attribute value (section A2).** The share of each band's customers who are in the United States and in Australia:
+
+   | Band | under 30 | 30-39 | 40-49 | 50-59 | 60-69 | 70-89 |
+   |---|---|---|---|---|---|---|
+   | United States | 33.1% | 37.7% | 40.6% | 46.0% | 46.1% | 51.4% |
+   | Australia | 28.9% | 20.3% | 19.6% | 15.4% | 15.8% | 11.1% |
+
+   The United States share rises from band to band; the Australia share falls except from 50-59 to 60-69 (15.4% to 15.8%). Over the whole data, Female and Male customers differ by at most 0.6 points in the share of any country (United States 40.8% and 40.2%), and by at most 0.7 among the 2013-active customers (United States 40.0% and 39.3%); Single customers are 37.9% in the United States and 11.9% in France, against 42.6% and 8.0% for Married (section A2).
+
+8. **AOV in 2013 within each named country and customer group (sections D2, D3).** Gender: difference = Male minus Female; marital status: difference = Single minus Married. Every named-country Female, Male, Married and Single cell passes the minimum (the smallest is Canada, Single Bike customers: 231 customers, 262 orders; section D2), so n = 6 throughout.
+
+   | Pair | Customer group | First value higher | Second value higher | Relative difference |
+   |---|---|---|---|---|
+   | Female vs Male | Bike customer | 2 (Australia, Germany) | 4 (Canada, France, United Kingdom, United States) | −5.1% to +5.4% |
+   | Female vs Male | No bikes customer | 4 (Australia, Canada, Germany, United Kingdom) | 2 (France, United States) | −5.6% to +3.5% |
+   | Married vs Single | Bike customer | 4 (France, Germany, United Kingdom, United States) | 2 (Australia, Canada) | −13.0% to +5.6% |
+   | Married vs Single | No bikes customer | 2 (Canada, United States) | 4 (Australia, France, Germany, United Kingdom) | −0.5% to +2.8% |
+
+   In the Bike group the marital-status relative differences by country are France −12.0%, Germany −13.0%, United Kingdom −13.0%, United States −0.8%, Australia +2.5% and Canada +5.6%. In the No bikes group the marital-status differences are −0.5% to +2.8%. The absolute AOV differences are printed per country in D2 and are not summarized across countries.
+
+9. **Printed, not read.** Section D1 prints the AOV by age band, the revenue per customer and the pooled AOVs (flagged "mixes countries"); none of them is read. The flag band, `Unknown: no birthdate`, `No dated order` and gender `N/A` rows are printed in A and B (and in D where they have customers active in 2013) and are not interpreted (each has at most 16 customers, observation 1).
+
+### Inferences
+
+1. **Gender: the differences inside the countries have mixed signs.** In each of the four gender comparisons (Bike share on two bases, AOV in two groups) the countries fall on both sides: 4 and 2, 5 and 1, 2 and 4, 4 and 2 (observations 4 and 8). The largest differences are 6.4 points (11.9%) in the Bike share and 5.6% in the AOV. The output does not show a gender difference of one sign across the six countries.
+2. **Marital status: the differences have mixed signs.** The Bike share is higher for Single in 3 of 6 countries and for Married in 3 of 6, from −5.4 to +17.0 points over the whole data, and again 3 and 3, from −7.0 to +16.7, among the 2013-active customers (observation 5). The Bike-group AOV is higher for Married in 4 of 6 countries (−13.0% to +5.6%), and the No bikes AOV differs by −0.5% to +2.8% (observation 8). The output does not show a marital-status difference of one sign across the six countries (counts 3/3, 3/3, 4/2, 2/4, observations 5 and 8).
+3. **Age: the counts differ by pair, and only the within-country counts are read.** The older band has the lower Bike share in 5 of 6 countries for 40-49 vs 50-59 (whole data) and 5 of 6 (2013), and in 4 of 6 (whole data) and 5 of 6 (2013) for 50-59 vs 60-69. For 30-39 vs 40-49 the younger band is higher in 4 of 6 (whole data) and 3 of 6 (2013); for under 30 vs 30-39 it is higher in 2 of 6 (whole data) and 2 of 6 (2013) (observation 6). Each of these pairs has countries on both sides (Australia in 40-49 vs 50-59; Germany, and the United Kingdom over the whole data, in 50-59 vs 60-69), and some differences are below one point (Canada −0.2, United Kingdom +0.1 and −0.8). The comparison stops at 60-69, because 70-89 is below the minimum in five countries. This describes the customers of this extract; it is not tested and says nothing about why.
+4. **Pooled figures by age band mix country composition (derived reading).** The age bands differ in country composition: a larger share of the older bands' customers are in the United States (33.1% of under-30 to 51.4% of 70-89 customers) and a smaller share in Australia (28.9% to 11.1%) (observation 7), and over the whole data the Bike share is 45.5% in the United States and 60.0% in Australia (Q5 observation 7). So the pooled Bike share of a band (observation 3, context, not read) depends in part on which countries its customers are in; the output does not apportion it. This is why the age reading rests on the within-country pairs of observation 6, not on the pooled figures. It is a statement about composition, not about cause.
+
+### Hypotheses (not established)
+
+* For the summarized age pairs (inference 3), the counts by pair may reflect when customers of each band first ordered, or how the dataset was produced. Not tested.
+* The Bike-group marital-status AOV differences (observation 8) may reflect which bike models were bought, orders with more than one bike, or a different share of customers who first ordered before 2013 (see Uncertainty, Start month). Not tested: no product or line count is shown by attribute.
+
+### Uncertainty
+
+* **Attributes are a snapshot** at an unknown extraction date (as country in decision 7.11). Marital status may not be the status at the time of the orders; age is exact only if the birthdate is right; gender comes from CRM with an ERP fallback (decision 3).
+* **Age is measured at the first order,** so for customers whose first order is before 2013 their age at the end of 2013 can be up to 3 years higher than at the first order (4 for the 14 customers whose first order is in the 2010 tail, Q3 section A).
+* **Attributes overlap** (for example age and marital status) and nothing here separates them, so a difference by one attribute is not attributed to that attribute.
+* **Start month.** The AOV is not stratified by when in 2013 a customer started (12,521 first-time customers in 2013, Q3 section A), so a within-country AOV difference may coincide with a different start composition, which the output does not show. Revenue per customer is not read for this reason.
+* **Group first.** In 2013 orders that contain a Bike have an AOV of 1,624.09 ((13,915,719 + 1,847,679) / (8,501 + 1,205) = 15,763,398 / 9,706, Bikes + other and Bikes only, Q2 section H) against 50.64 for No bikes orders (Q2 section H). This is why the AOV is compared only within a customer group: a pooled difference by attribute would mix the two groups.
+* **Small differences.** Several differences are under one point or one percent (for example the United Kingdom gender Bike share, +0.4 and −0.3 points; the No bikes marital-status AOV in Australia, Canada, France and the United States, −0.5% to +0.6%), so their sign is fragile; k of n counts them like large ones.
+* **The two bases are not independent.** The two bases share 17,427 customers, and both include the 2011-2012 customers, who are all Bike customers (A1). Agreement between the bases is therefore not independent, and neither basis separates an attribute from when its customers first ordered. This applies to gender, marital status and age.
+* **Single country cells can set the ends of a range** (Australia, under 30 vs 30-39). The largest age and marital differences in Australia may involve the same customers, which the output cannot show because the attribute cross-tab was not run.
+* **Six countries.** n is at most 6, so "k of n" describes few cases.
+* **Currency.** The AOV is compared within one country and one group, assuming that a country's amounts are in one unit; the data cannot show it (7.11).
+* **Seen before the plan.** The pooled whole-data split by attribute was seen before the plan and the age bands were chosen after it (plan section 2), so the band limits are not independent of that split.
+* The results may reflect how the data was produced (Q3 found a complete separation of the two customer groups; Q2 found abrupt appearances of products).
+
+### Needs additional data
+
+* The history of the customer attributes (marital status, and the extraction date of the dimension), to know the attributes at the time of the orders.
+* Verified birthdates, to replace the data-quality flag of decision 7.3.
+* Documentation of the currency by country, to compare amounts across countries.
+* Information on how the data was generated, to interpret differences between customer groups.

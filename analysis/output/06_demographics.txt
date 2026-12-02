@@ -1,0 +1,683 @@
+﻿Changed database context to 'DataWarehouse_Test'.
+Warning: The join order has been enforced because a local join hint is used.
+--- A1. CUSTOMERS BY ATTRIBUTE VALUE, BASIS AND CUSTOMER GROUP ---
+attribute|value|value_note|customers_whole_data|bike_whole_data|no_bikes_whole_data|active_2011|active_2011_bike|active_2012|active_2012_bike|active_2013|active_2013_bike|active_2013_no_bikes
+---------|-----|----------|--------------------|---------------|-------------------|-----------|----------------|-----------|----------------|-----------|----------------|--------------------
+gender|Female||9128|4594|4534|1109|1109|1649|1649|8597|4325|4272
+gender|Male||9341|4527|4814|1103|1103|1603|1603|8823|4254|4569
+gender|N/A|flag or missing row (never interpreted)|15|11|4|4|4|3|3|7|4|3
+gender|TOTAL||18484|9132|9352|2216|2216|3255|3255|17427|8583|8844
+marital status|Married||10011|4651|5360|1111|1111|1651|1651|9479|4394|5085
+marital status|Single||8473|4481|3992|1105|1105|1604|1604|7948|4189|3759
+marital status|TOTAL||18484|9132|9352|2216|2216|3255|3255|17427|8583|8844
+age band|under 30||1670|968|702|334|334|362|362|1572|901|671
+age band|30-39||6503|3540|2963|826|826|1317|1317|6122|3314|2808
+age band|40-49||5104|2619|2485|616|616|882|882|4813|2464|2349
+age band|50-59||3144|1347|1797|314|314|471|471|2965|1266|1699
+age band|60-69||1633|579|1054|105|105|205|205|1548|559|989
+age band|70-89||397|69|328|15|15|14|14|376|69|307
+age band|birthdate before 1924 (data-quality flag)|flag or missing row (never interpreted)|15|0|15|0|0|0|0|15|0|15
+age band|Unknown: no birthdate|flag or missing row (never interpreted)|16|10|6|6|6|4|4|16|10|6
+age band|No dated order|flag or missing row (never interpreted)|2|0|2|0|0|0|0|0|0|0
+age band|TOTAL||18484|9132|9352|2216|2216|3255|3255|17427|8583|8844
+Warning: The join order has been enforced because a local join hint is used.
+--- A1b. EXACT AGE AT FIRST ORDER: FLAG BAND AND EVERYONE ELSE ---
+customers|n|min_exact_age|max_exact_age|min_calendar_year_difference|customers_90_or_older_exact|customers_aged_89_exact
+---------|-|-------------|-------------|----------------------------|---------------------------|-----------------------
+birthdate before 1924 (data-quality flag)|15|89|97|90|13|2
+all other customers with a birthdate and a dated order|18451|24|88|25|0|0
+Warning: The join order has been enforced because a local join hint is used.
+--- A2. COUNTRY COMPOSITION OF EACH ATTRIBUTE VALUE (WHOLE DATA AND ACTIVE IN 2013) ---
+attribute|value|country|country_note|customers_whole_data|share_of_value_whole_data_pct|active_2013|share_of_value_active_2013_pct
+---------|-----|-------|------------|--------------------|-----------------------------|-----------|------------------------------
+gender|Female|Australia||1777|19.5|1747|20.3
+gender|Female|Canada||767|8.4|682|7.9
+gender|Female|France||891|9.8|834|9.7
+gender|Female|Germany||873|9.6|834|9.7
+gender|Female|United Kingdom||932|10.2|906|10.5
+gender|Female|United States||3724|40.8|3439|40.0
+gender|Female|N/A|not a country|164|1.8|155|1.8
+gender|Male|Australia||1814|19.4|1785|20.2
+gender|Male|Canada||804|8.6|720|8.2
+gender|Male|France||913|9.8|860|9.7
+gender|Male|Germany||903|9.7|867|9.8
+gender|Male|United Kingdom||977|10.5|957|10.8
+gender|Male|United States||3757|40.2|3469|39.3
+gender|Male|N/A|not a country|173|1.9|165|1.9
+gender|N/A|France||6|40.0|2|28.6
+gender|N/A|Germany||4|26.7|0|.0
+gender|N/A|United Kingdom||4|26.7|4|57.1
+gender|N/A|United States||1|6.7|1|14.3
+marital status|Married|Australia||1913|19.1|1873|19.8
+marital status|Married|Canada||901|9.0|821|8.7
+marital status|Married|France||805|8.0|759|8.0
+marital status|Married|Germany||865|8.6|830|8.8
+marital status|Married|United Kingdom||1033|10.3|1010|10.7
+marital status|Married|United States||4269|42.6|3972|41.9
+marital status|Married|N/A|not a country|225|2.2|214|2.3
+marital status|Single|Australia||1678|19.8|1659|20.9
+marital status|Single|Canada||670|7.9|581|7.3
+marital status|Single|France||1005|11.9|937|11.8
+marital status|Single|Germany||915|10.8|871|11.0
+marital status|Single|United Kingdom||880|10.4|857|10.8
+marital status|Single|United States||3213|37.9|2937|37.0
+marital status|Single|N/A|not a country|112|1.3|106|1.3
+age band|under 30|Australia||482|28.9|477|30.3
+age band|under 30|Canada||141|8.4|118|7.5
+age band|under 30|France||159|9.5|148|9.4
+age band|under 30|Germany||157|9.4|149|9.5
+age band|under 30|United Kingdom||150|9.0|149|9.5
+age band|under 30|United States||552|33.1|503|32.0
+age band|under 30|N/A|not a country|29|1.7|28|1.8
+age band|30-39|Australia||1321|20.3|1299|21.2
+age band|30-39|Canada||513|7.9|441|7.2
+age band|30-39|France||697|10.7|661|10.8
+age band|30-39|Germany||693|10.7|669|10.9
+age band|30-39|United Kingdom||744|11.4|727|11.9
+age band|30-39|United States||2449|37.7|2244|36.7
+age band|30-39|N/A|not a country|86|1.3|81|1.3
+age band|40-49|Australia||999|19.6|984|20.4
+age band|40-49|Canada||438|8.6|401|8.3
+age band|40-49|France||503|9.9|469|9.7
+age band|40-49|Germany||477|9.3|458|9.5
+age band|40-49|United Kingdom||514|10.1|498|10.3
+age band|40-49|United States||2070|40.6|1908|39.6
+age band|40-49|N/A|not a country|103|2.0|95|2.0
+age band|50-59|Australia||484|15.4|473|16.0
+age band|50-59|Canada||286|9.1|259|8.7
+age band|50-59|France||271|8.6|254|8.6
+age band|50-59|Germany||276|8.8|266|9.0
+age band|50-59|United Kingdom||306|9.7|298|10.1
+age band|50-59|United States||1446|46.0|1341|45.2
+age band|50-59|N/A|not a country|75|2.4|74|2.5
+age band|60-69|Australia||258|15.8|253|16.3
+age band|60-69|Canada||157|9.6|148|9.6
+age band|60-69|France||137|8.4|124|8.0
+age band|60-69|Germany||130|8.0|116|7.5
+age band|60-69|United Kingdom||163|10.0|160|10.3
+age band|60-69|United States||753|46.1|713|46.1
+age band|60-69|N/A|not a country|35|2.1|34|2.2
+age band|70-89|Australia||44|11.1|43|11.4
+age band|70-89|Canada||36|9.1|35|9.3
+age band|70-89|France||33|8.3|31|8.2
+age band|70-89|Germany||39|9.8|35|9.3
+age band|70-89|United Kingdom||32|8.1|31|8.2
+age band|70-89|United States||204|51.4|193|51.3
+age band|70-89|N/A|not a country|9|2.3|8|2.1
+age band|birthdate before 1924 (data-quality flag)|France||6|40.0|6|40.0
+age band|birthdate before 1924 (data-quality flag)|Germany||5|33.3|5|33.3
+age band|birthdate before 1924 (data-quality flag)|United Kingdom||3|20.0|3|20.0
+age band|birthdate before 1924 (data-quality flag)|United States||1|6.7|1|6.7
+age band|Unknown: no birthdate|Australia||3|18.8|3|18.8
+age band|Unknown: no birthdate|France||3|18.8|3|18.8
+age band|Unknown: no birthdate|Germany||3|18.8|3|18.8
+age band|Unknown: no birthdate|United Kingdom||1|6.3|1|6.3
+age band|Unknown: no birthdate|United States||6|37.5|6|37.5
+age band|No dated order|France||1|50.0|0|NULL
+age band|No dated order|United States||1|50.0|0|NULL
+Warning: The join order has been enforced because a local join hint is used.
+--- B1. BIKE SHARE BY ATTRIBUTE VALUE AND COUNTRY (WHOLE DATA AND ACTIVE IN 2013) ---
+ALL COUNTRIES rows: context, pooled across countries, not read. Whole-data pooled split was seen before the plan.
+attribute|basis|value|country|customers|bike_customers|no_bikes_customers|bike_share_pct|reading
+---------|-----|-----|-------|---------|--------------|------------------|--------------|-------
+gender|whole data|Female|ALL COUNTRIES|9128|4594|4534|50.3|context (pooled across countries, not read)
+gender|whole data|Female|Australia|1777|1079|698|60.7|interpreted
+gender|whole data|Female|Canada|767|334|433|43.5|interpreted
+gender|whole data|Female|France|891|384|507|43.1|interpreted
+gender|whole data|Female|Germany|873|471|402|54.0|interpreted
+gender|whole data|Female|United Kingdom|932|500|432|53.6|interpreted
+gender|whole data|Female|United States|3724|1733|1991|46.5|interpreted
+gender|whole data|Female|N/A|164|93|71|56.7|not a country (not read)
+gender|whole data|Male|ALL COUNTRIES|9341|4527|4814|48.5|context (pooled across countries, not read)
+gender|whole data|Male|Australia|1814|1076|738|59.3|interpreted
+gender|whole data|Male|Canada|804|322|482|40.0|interpreted
+gender|whole data|Male|France|913|429|484|47.0|interpreted
+gender|whole data|Male|Germany|903|429|474|47.5|interpreted
+gender|whole data|Male|United Kingdom|977|528|449|54.0|interpreted
+gender|whole data|Male|United States|3757|1674|2083|44.6|interpreted
+gender|whole data|Male|N/A|173|69|104|39.9|not a country (not read)
+gender|whole data|N/A|ALL COUNTRIES|15|11|4|73.3|context (pooled across countries, not read)
+gender|whole data|N/A|France|6|3|3|50.0|not interpreted (flag or missing row)
+gender|whole data|N/A|Germany|4|4|0|100.0|not interpreted (flag or missing row)
+gender|whole data|N/A|United Kingdom|4|4|0|100.0|not interpreted (flag or missing row)
+gender|whole data|N/A|United States|1|0|1|.0|not interpreted (flag or missing row)
+gender|active in 2013|Female|ALL COUNTRIES|8597|4325|4272|50.3|context (pooled across countries, not read)
+gender|active in 2013|Female|Australia|1747|1073|674|61.4|interpreted
+gender|active in 2013|Female|Canada|682|261|421|38.3|interpreted
+gender|active in 2013|Female|France|834|361|473|43.3|interpreted
+gender|active in 2013|Female|Germany|834|461|373|55.3|interpreted
+gender|active in 2013|Female|United Kingdom|906|498|408|55.0|interpreted
+gender|active in 2013|Female|United States|3439|1580|1859|45.9|interpreted
+gender|active in 2013|Female|N/A|155|91|64|58.7|not a country (not read)
+gender|active in 2013|Male|ALL COUNTRIES|8823|4254|4569|48.2|context (pooled across countries, not read)
+gender|active in 2013|Male|Australia|1785|1071|714|60.0|interpreted
+gender|active in 2013|Male|Canada|720|252|468|35.0|interpreted
+gender|active in 2013|Male|France|860|405|455|47.1|interpreted
+gender|active in 2013|Male|Germany|867|424|443|48.9|interpreted
+gender|active in 2013|Male|United Kingdom|957|523|434|54.6|interpreted
+gender|active in 2013|Male|United States|3469|1512|1957|43.6|interpreted
+gender|active in 2013|Male|N/A|165|67|98|40.6|not a country (not read)
+gender|active in 2013|N/A|ALL COUNTRIES|7|4|3|57.1|context (pooled across countries, not read)
+gender|active in 2013|N/A|France|2|0|2|.0|not interpreted (flag or missing row)
+gender|active in 2013|N/A|United Kingdom|4|4|0|100.0|not interpreted (flag or missing row)
+gender|active in 2013|N/A|United States|1|0|1|.0|not interpreted (flag or missing row)
+marital status|whole data|Married|ALL COUNTRIES|10011|4651|5360|46.5|context (pooled across countries, not read)
+marital status|whole data|Married|Australia|1913|996|917|52.1|interpreted
+marital status|whole data|Married|Canada|901|351|550|39.0|interpreted
+marital status|whole data|Married|France|805|387|418|48.1|interpreted
+marital status|whole data|Married|Germany|865|444|421|51.3|interpreted
+marital status|whole data|Married|United Kingdom|1033|569|464|55.1|interpreted
+marital status|whole data|Married|United States|4269|1815|2454|42.5|interpreted
+marital status|whole data|Married|N/A|225|89|136|39.6|not a country (not read)
+marital status|whole data|Single|ALL COUNTRIES|8473|4481|3992|52.9|context (pooled across countries, not read)
+marital status|whole data|Single|Australia|1678|1159|519|69.1|interpreted
+marital status|whole data|Single|Canada|670|305|365|45.5|interpreted
+marital status|whole data|Single|France|1005|429|576|42.7|interpreted
+marital status|whole data|Single|Germany|915|460|455|50.3|interpreted
+marital status|whole data|Single|United Kingdom|880|463|417|52.6|interpreted
+marital status|whole data|Single|United States|3213|1592|1621|49.5|interpreted
+marital status|whole data|Single|N/A|112|73|39|65.2|not a country (not read)
+marital status|active in 2013|Married|ALL COUNTRIES|9479|4394|5085|46.4|context (pooled across countries, not read)
+marital status|active in 2013|Married|Australia|1873|990|883|52.9|interpreted
+marital status|active in 2013|Married|Canada|821|282|539|34.3|interpreted
+marital status|active in 2013|Married|France|759|372|387|49.0|interpreted
+marital status|active in 2013|Married|Germany|830|436|394|52.5|interpreted
+marital status|active in 2013|Married|United Kingdom|1010|565|445|55.9|interpreted
+marital status|active in 2013|Married|United States|3972|1661|2311|41.8|interpreted
+marital status|active in 2013|Married|N/A|214|88|126|41.1|not a country (not read)
+marital status|active in 2013|Single|ALL COUNTRIES|7948|4189|3759|52.7|context (pooled across countries, not read)
+marital status|active in 2013|Single|Australia|1659|1154|505|69.6|interpreted
+marital status|active in 2013|Single|Canada|581|231|350|39.8|interpreted
+marital status|active in 2013|Single|France|937|394|543|42.0|interpreted
+marital status|active in 2013|Single|Germany|871|449|422|51.5|interpreted
+marital status|active in 2013|Single|United Kingdom|857|460|397|53.7|interpreted
+marital status|active in 2013|Single|United States|2937|1431|1506|48.7|interpreted
+marital status|active in 2013|Single|N/A|106|70|36|66.0|not a country (not read)
+age band|whole data|under 30|ALL COUNTRIES|1670|968|702|58.0|context (pooled across countries, not read)
+age band|whole data|under 30|Australia|482|397|85|82.4|interpreted
+age band|whole data|under 30|Canada|141|63|78|44.7|interpreted
+age band|whole data|under 30|France|159|72|87|45.3|interpreted
+age band|whole data|under 30|Germany|157|84|73|53.5|interpreted
+age band|whole data|under 30|United Kingdom|150|62|88|41.3|interpreted
+age band|whole data|under 30|United States|552|275|277|49.8|interpreted
+age band|whole data|under 30|N/A|29|15|14|51.7|not a country (not read)
+age band|whole data|30-39|ALL COUNTRIES|6503|3540|2963|54.4|context (pooled across countries, not read)
+age band|whole data|30-39|Australia|1321|815|506|61.7|interpreted
+age band|whole data|30-39|Canada|513|231|282|45.0|interpreted
+age band|whole data|30-39|France|697|383|314|54.9|interpreted
+age band|whole data|30-39|Germany|693|368|325|53.1|interpreted
+age band|whole data|30-39|United Kingdom|744|467|277|62.8|interpreted
+age band|whole data|30-39|United States|2449|1223|1226|49.9|interpreted
+age band|whole data|30-39|N/A|86|53|33|61.6|not a country (not read)
+age band|whole data|40-49|ALL COUNTRIES|5104|2619|2485|51.3|context (pooled across countries, not read)
+age band|whole data|40-49|Australia|999|520|479|52.1|interpreted
+age band|whole data|40-49|Canada|438|190|248|43.4|interpreted
+age band|whole data|40-49|France|503|241|262|47.9|interpreted
+age band|whole data|40-49|Germany|477|285|192|59.7|interpreted
+age band|whole data|40-49|United Kingdom|514|300|214|58.4|interpreted
+age band|whole data|40-49|United States|2070|1040|1030|50.2|interpreted
+age band|whole data|40-49|N/A|103|43|60|41.7|not a country (not read)
+age band|whole data|50-59|ALL COUNTRIES|3144|1347|1797|42.8|context (pooled across countries, not read)
+age band|whole data|50-59|Australia|484|297|187|61.4|interpreted
+age band|whole data|50-59|Canada|286|121|165|42.3|interpreted
+age band|whole data|50-59|France|271|86|185|31.7|interpreted
+age band|whole data|50-59|Germany|276|108|168|39.1|interpreted
+age band|whole data|50-59|United Kingdom|306|131|175|42.8|interpreted
+age band|whole data|50-59|United States|1446|566|880|39.1|interpreted
+age band|whole data|50-59|N/A|75|38|37|50.7|not a country (not read)
+age band|whole data|60-69|ALL COUNTRIES|1633|579|1054|35.5|context (pooled across countries, not read)
+age band|whole data|60-69|Australia|258|117|141|45.3|interpreted
+age band|whole data|60-69|Canada|157|41|116|26.1|interpreted
+age band|whole data|60-69|France|137|33|104|24.1|interpreted
+age band|whole data|60-69|Germany|130|57|73|43.8|interpreted
+age band|whole data|60-69|United Kingdom|163|70|93|42.9|interpreted
+age band|whole data|60-69|United States|753|249|504|33.1|interpreted
+age band|whole data|60-69|N/A|35|12|23|34.3|not a country (not read)
+age band|whole data|70-89|ALL COUNTRIES|397|69|328|17.4|context (pooled across countries, not read)
+age band|whole data|70-89|Australia|44|6|38|13.6|not interpreted (<100 customers)
+age band|whole data|70-89|Canada|36|10|26|27.8|not interpreted (<100 customers)
+age band|whole data|70-89|France|33|0|33|.0|not interpreted (<100 customers)
+age band|whole data|70-89|Germany|39|1|38|2.6|not interpreted (<100 customers)
+age band|whole data|70-89|United Kingdom|32|1|31|3.1|not interpreted (<100 customers)
+age band|whole data|70-89|United States|204|50|154|24.5|interpreted
+age band|whole data|70-89|N/A|9|1|8|11.1|not a country (not read)
+age band|whole data|birthdate before 1924 (data-quality flag)|ALL COUNTRIES|15|0|15|.0|context (pooled across countries, not read)
+age band|whole data|birthdate before 1924 (data-quality flag)|France|6|0|6|.0|not interpreted (flag or missing row)
+age band|whole data|birthdate before 1924 (data-quality flag)|Germany|5|0|5|.0|not interpreted (flag or missing row)
+age band|whole data|birthdate before 1924 (data-quality flag)|United Kingdom|3|0|3|.0|not interpreted (flag or missing row)
+age band|whole data|birthdate before 1924 (data-quality flag)|United States|1|0|1|.0|not interpreted (flag or missing row)
+age band|whole data|Unknown: no birthdate|ALL COUNTRIES|16|10|6|62.5|context (pooled across countries, not read)
+age band|whole data|Unknown: no birthdate|Australia|3|3|0|100.0|not interpreted (flag or missing row)
+age band|whole data|Unknown: no birthdate|France|3|1|2|33.3|not interpreted (flag or missing row)
+age band|whole data|Unknown: no birthdate|Germany|3|1|2|33.3|not interpreted (flag or missing row)
+age band|whole data|Unknown: no birthdate|United Kingdom|1|1|0|100.0|not interpreted (flag or missing row)
+age band|whole data|Unknown: no birthdate|United States|6|4|2|66.7|not interpreted (flag or missing row)
+age band|whole data|No dated order|ALL COUNTRIES|2|0|2|.0|context (pooled across countries, not read)
+age band|whole data|No dated order|France|1|0|1|.0|not interpreted (flag or missing row)
+age band|whole data|No dated order|United States|1|0|1|.0|not interpreted (flag or missing row)
+age band|active in 2013|under 30|ALL COUNTRIES|1572|901|671|57.3|context (pooled across countries, not read)
+age band|active in 2013|under 30|Australia|477|395|82|82.8|interpreted
+age band|active in 2013|under 30|Canada|118|42|76|35.6|interpreted
+age band|active in 2013|under 30|France|148|63|85|42.6|interpreted
+age band|active in 2013|under 30|Germany|149|81|68|54.4|interpreted
+age band|active in 2013|under 30|United Kingdom|149|62|87|41.6|interpreted
+age band|active in 2013|under 30|United States|503|244|259|48.5|interpreted
+age band|active in 2013|under 30|N/A|28|14|14|50.0|not a country (not read)
+age band|active in 2013|30-39|ALL COUNTRIES|6122|3314|2808|54.1|context (pooled across countries, not read)
+age band|active in 2013|30-39|Australia|1299|810|489|62.4|interpreted
+age band|active in 2013|30-39|Canada|441|165|276|37.4|interpreted
+age band|active in 2013|30-39|France|661|363|298|54.9|interpreted
+age band|active in 2013|30-39|Germany|669|361|308|54.0|interpreted
+age band|active in 2013|30-39|United Kingdom|727|467|260|64.2|interpreted
+age band|active in 2013|30-39|United States|2244|1096|1148|48.8|interpreted
+age band|active in 2013|30-39|N/A|81|52|29|64.2|not a country (not read)
+age band|active in 2013|40-49|ALL COUNTRIES|4813|2464|2349|51.2|context (pooled across countries, not read)
+age band|active in 2013|40-49|Australia|984|518|466|52.6|interpreted
+age band|active in 2013|40-49|Canada|401|157|244|39.2|interpreted
+age band|active in 2013|40-49|France|469|225|244|48.0|interpreted
+age band|active in 2013|40-49|Germany|458|279|179|60.9|interpreted
+age band|active in 2013|40-49|United Kingdom|498|297|201|59.6|interpreted
+age band|active in 2013|40-49|United States|1908|947|961|49.6|interpreted
+age band|active in 2013|40-49|N/A|95|41|54|43.2|not a country (not read)
+age band|active in 2013|50-59|ALL COUNTRIES|2965|1266|1699|42.7|context (pooled across countries, not read)
+age band|active in 2013|50-59|Australia|473|295|178|62.4|interpreted
+age band|active in 2013|50-59|Canada|259|101|158|39.0|interpreted
+age band|active in 2013|50-59|France|254|83|171|32.7|interpreted
+age band|active in 2013|50-59|Germany|266|108|158|40.6|interpreted
+age band|active in 2013|50-59|United Kingdom|298|129|169|43.3|interpreted
+age band|active in 2013|50-59|United States|1341|512|829|38.2|interpreted
+age band|active in 2013|50-59|N/A|74|38|36|51.4|not a country (not read)
+age band|active in 2013|60-69|ALL COUNTRIES|1548|559|989|36.1|context (pooled across countries, not read)
+age band|active in 2013|60-69|Australia|253|117|136|46.2|interpreted
+age band|active in 2013|60-69|Canada|148|38|110|25.7|interpreted
+age band|active in 2013|60-69|France|124|31|93|25.0|interpreted
+age band|active in 2013|60-69|Germany|116|54|62|46.6|interpreted
+age band|active in 2013|60-69|United Kingdom|160|68|92|42.5|interpreted
+age band|active in 2013|60-69|United States|713|239|474|33.5|interpreted
+age band|active in 2013|60-69|N/A|34|12|22|35.3|not a country (not read)
+age band|active in 2013|70-89|ALL COUNTRIES|376|69|307|18.4|context (pooled across countries, not read)
+age band|active in 2013|70-89|Australia|43|6|37|14.0|not interpreted (<100 customers)
+age band|active in 2013|70-89|Canada|35|10|25|28.6|not interpreted (<100 customers)
+age band|active in 2013|70-89|France|31|0|31|.0|not interpreted (<100 customers)
+age band|active in 2013|70-89|Germany|35|1|34|2.9|not interpreted (<100 customers)
+age band|active in 2013|70-89|United Kingdom|31|1|30|3.2|not interpreted (<100 customers)
+age band|active in 2013|70-89|United States|193|50|143|25.9|interpreted
+age band|active in 2013|70-89|N/A|8|1|7|12.5|not a country (not read)
+age band|active in 2013|birthdate before 1924 (data-quality flag)|ALL COUNTRIES|15|0|15|.0|context (pooled across countries, not read)
+age band|active in 2013|birthdate before 1924 (data-quality flag)|France|6|0|6|.0|not interpreted (flag or missing row)
+age band|active in 2013|birthdate before 1924 (data-quality flag)|Germany|5|0|5|.0|not interpreted (flag or missing row)
+age band|active in 2013|birthdate before 1924 (data-quality flag)|United Kingdom|3|0|3|.0|not interpreted (flag or missing row)
+age band|active in 2013|birthdate before 1924 (data-quality flag)|United States|1|0|1|.0|not interpreted (flag or missing row)
+age band|active in 2013|Unknown: no birthdate|ALL COUNTRIES|16|10|6|62.5|context (pooled across countries, not read)
+age band|active in 2013|Unknown: no birthdate|Australia|3|3|0|100.0|not interpreted (flag or missing row)
+age band|active in 2013|Unknown: no birthdate|France|3|1|2|33.3|not interpreted (flag or missing row)
+age band|active in 2013|Unknown: no birthdate|Germany|3|1|2|33.3|not interpreted (flag or missing row)
+age band|active in 2013|Unknown: no birthdate|United Kingdom|1|1|0|100.0|not interpreted (flag or missing row)
+age band|active in 2013|Unknown: no birthdate|United States|6|4|2|66.7|not interpreted (flag or missing row)
+Warning: The join order has been enforced because a local join hint is used.
+--- B2. BIKE SHARE PAIRS BY COUNTRY (DIFFERENCE = SECOND VALUE MINUS FIRST) ---
+attribute|basis|pair|country|first_customers|second_customers|first_bike_share_pct|second_bike_share_pct|difference_pp|relative_difference_pct|minimum|direction
+---------|-----|----|-------|---------------|----------------|--------------------|---------------------|-------------|-----------------------|-------|---------
+gender|whole data|Female vs Male|Australia|1777|1814|60.7|59.3|-1.4|-2.3|both pass|higher for Female
+gender|whole data|Female vs Male|Canada|767|804|43.5|40.0|-3.5|-8.0|both pass|higher for Female
+gender|whole data|Female vs Male|France|891|913|43.1|47.0|3.9|9.0|both pass|higher for Male
+gender|whole data|Female vs Male|Germany|873|903|54.0|47.5|-6.4|-11.9|both pass|higher for Female
+gender|whole data|Female vs Male|United Kingdom|932|977|53.6|54.0|.4|.7|both pass|higher for Male
+gender|whole data|Female vs Male|United States|3724|3757|46.5|44.6|-2.0|-4.3|both pass|higher for Female
+gender|active in 2013|Female vs Male|Australia|1747|1785|61.4|60.0|-1.4|-2.3|both pass|higher for Female
+gender|active in 2013|Female vs Male|Canada|682|720|38.3|35.0|-3.3|-8.5|both pass|higher for Female
+gender|active in 2013|Female vs Male|France|834|860|43.3|47.1|3.8|8.8|both pass|higher for Male
+gender|active in 2013|Female vs Male|Germany|834|867|55.3|48.9|-6.4|-11.5|both pass|higher for Female
+gender|active in 2013|Female vs Male|United Kingdom|906|957|55.0|54.6|-.3|-.6|both pass|higher for Female
+gender|active in 2013|Female vs Male|United States|3439|3469|45.9|43.6|-2.4|-5.1|both pass|higher for Female
+marital status|whole data|Married vs Single|Australia|1913|1678|52.1|69.1|17.0|32.7|both pass|higher for Single
+marital status|whole data|Married vs Single|Canada|901|670|39.0|45.5|6.6|16.9|both pass|higher for Single
+marital status|whole data|Married vs Single|France|805|1005|48.1|42.7|-5.4|-11.2|both pass|higher for Married
+marital status|whole data|Married vs Single|Germany|865|915|51.3|50.3|-1.1|-2.1|both pass|higher for Married
+marital status|whole data|Married vs Single|United Kingdom|1033|880|55.1|52.6|-2.5|-4.5|both pass|higher for Married
+marital status|whole data|Married vs Single|United States|4269|3213|42.5|49.5|7.0|16.5|both pass|higher for Single
+marital status|active in 2013|Married vs Single|Australia|1873|1659|52.9|69.6|16.7|31.6|both pass|higher for Single
+marital status|active in 2013|Married vs Single|Canada|821|581|34.3|39.8|5.4|15.8|both pass|higher for Single
+marital status|active in 2013|Married vs Single|France|759|937|49.0|42.0|-7.0|-14.2|both pass|higher for Married
+marital status|active in 2013|Married vs Single|Germany|830|871|52.5|51.5|-1.0|-1.9|both pass|higher for Married
+marital status|active in 2013|Married vs Single|United Kingdom|1010|857|55.9|53.7|-2.3|-4.0|both pass|higher for Married
+marital status|active in 2013|Married vs Single|United States|3972|2937|41.8|48.7|6.9|16.5|both pass|higher for Single
+age band|whole data|under 30 vs 30-39|Australia|482|1321|82.4|61.7|-20.7|-25.1|both pass|higher for under 30
+age band|whole data|under 30 vs 30-39|Canada|141|513|44.7|45.0|.3|.8|both pass|higher for 30-39
+age band|whole data|under 30 vs 30-39|France|159|697|45.3|54.9|9.7|21.3|both pass|higher for 30-39
+age band|whole data|under 30 vs 30-39|Germany|157|693|53.5|53.1|-.4|-.7|both pass|higher for under 30
+age band|whole data|under 30 vs 30-39|United Kingdom|150|744|41.3|62.8|21.4|51.9|both pass|higher for 30-39
+age band|whole data|under 30 vs 30-39|United States|552|2449|49.8|49.9|.1|.2|both pass|higher for 30-39
+age band|whole data|30-39 vs 40-49|Australia|1321|999|61.7|52.1|-9.6|-15.6|both pass|higher for 30-39
+age band|whole data|30-39 vs 40-49|Canada|513|438|45.0|43.4|-1.7|-3.7|both pass|higher for 30-39
+age band|whole data|30-39 vs 40-49|France|697|503|54.9|47.9|-7.0|-12.8|both pass|higher for 30-39
+age band|whole data|30-39 vs 40-49|Germany|693|477|53.1|59.7|6.6|12.5|both pass|higher for 40-49
+age band|whole data|30-39 vs 40-49|United Kingdom|744|514|62.8|58.4|-4.4|-7.0|both pass|higher for 30-39
+age band|whole data|30-39 vs 40-49|United States|2449|2070|49.9|50.2|.3|.6|both pass|higher for 40-49
+age band|whole data|40-49 vs 50-59|Australia|999|484|52.1|61.4|9.3|17.9|both pass|higher for 50-59
+age band|whole data|40-49 vs 50-59|Canada|438|286|43.4|42.3|-1.1|-2.5|both pass|higher for 40-49
+age band|whole data|40-49 vs 50-59|France|503|271|47.9|31.7|-16.2|-33.8|both pass|higher for 40-49
+age band|whole data|40-49 vs 50-59|Germany|477|276|59.7|39.1|-20.6|-34.5|both pass|higher for 40-49
+age band|whole data|40-49 vs 50-59|United Kingdom|514|306|58.4|42.8|-15.6|-26.7|both pass|higher for 40-49
+age band|whole data|40-49 vs 50-59|United States|2070|1446|50.2|39.1|-11.1|-22.1|both pass|higher for 40-49
+age band|whole data|50-59 vs 60-69|Australia|484|258|61.4|45.3|-16.0|-26.1|both pass|higher for 50-59
+age band|whole data|50-59 vs 60-69|Canada|286|157|42.3|26.1|-16.2|-38.3|both pass|higher for 50-59
+age band|whole data|50-59 vs 60-69|France|271|137|31.7|24.1|-7.6|-24.1|both pass|higher for 50-59
+age band|whole data|50-59 vs 60-69|Germany|276|130|39.1|43.8|4.7|12.1|both pass|higher for 60-69
+age band|whole data|50-59 vs 60-69|United Kingdom|306|163|42.8|42.9|.1|.3|both pass|higher for 60-69
+age band|whole data|50-59 vs 60-69|United States|1446|753|39.1|33.1|-6.1|-15.5|both pass|higher for 50-59
+age band|whole data|60-69 vs 70-89|Australia|258|44|45.3|13.6|-31.7|-69.9|not interpreted (<100 customers)|higher for 60-69
+age band|whole data|60-69 vs 70-89|Canada|157|36|26.1|27.8|1.7|6.4|not interpreted (<100 customers)|higher for 70-89
+age band|whole data|60-69 vs 70-89|France|137|33|24.1|.0|-24.1|-100.0|not interpreted (<100 customers)|higher for 60-69
+age band|whole data|60-69 vs 70-89|Germany|130|39|43.8|2.6|-41.3|-94.2|not interpreted (<100 customers)|higher for 60-69
+age band|whole data|60-69 vs 70-89|United Kingdom|163|32|42.9|3.1|-39.8|-92.7|not interpreted (<100 customers)|higher for 60-69
+age band|whole data|60-69 vs 70-89|United States|753|204|33.1|24.5|-8.6|-25.9|both pass|higher for 60-69
+age band|active in 2013|under 30 vs 30-39|Australia|477|1299|82.8|62.4|-20.5|-24.7|both pass|higher for under 30
+age band|active in 2013|under 30 vs 30-39|Canada|118|441|35.6|37.4|1.8|5.1|both pass|higher for 30-39
+age band|active in 2013|under 30 vs 30-39|France|148|661|42.6|54.9|12.3|29.0|both pass|higher for 30-39
+age band|active in 2013|under 30 vs 30-39|Germany|149|669|54.4|54.0|-.4|-.7|both pass|higher for under 30
+age band|active in 2013|under 30 vs 30-39|United Kingdom|149|727|41.6|64.2|22.6|54.4|both pass|higher for 30-39
+age band|active in 2013|under 30 vs 30-39|United States|503|2244|48.5|48.8|.3|.7|both pass|higher for 30-39
+age band|active in 2013|30-39 vs 40-49|Australia|1299|984|62.4|52.6|-9.7|-15.6|both pass|higher for 30-39
+age band|active in 2013|30-39 vs 40-49|Canada|441|401|37.4|39.2|1.7|4.6|both pass|higher for 40-49
+age band|active in 2013|30-39 vs 40-49|France|661|469|54.9|48.0|-6.9|-12.6|both pass|higher for 30-39
+age band|active in 2013|30-39 vs 40-49|Germany|669|458|54.0|60.9|7.0|12.9|both pass|higher for 40-49
+age band|active in 2013|30-39 vs 40-49|United Kingdom|727|498|64.2|59.6|-4.6|-7.2|both pass|higher for 30-39
+age band|active in 2013|30-39 vs 40-49|United States|2244|1908|48.8|49.6|.8|1.6|both pass|higher for 40-49
+age band|active in 2013|40-49 vs 50-59|Australia|984|473|52.6|62.4|9.7|18.5|both pass|higher for 50-59
+age band|active in 2013|40-49 vs 50-59|Canada|401|259|39.2|39.0|-.2|-.4|both pass|higher for 40-49
+age band|active in 2013|40-49 vs 50-59|France|469|254|48.0|32.7|-15.3|-31.9|both pass|higher for 40-49
+age band|active in 2013|40-49 vs 50-59|Germany|458|266|60.9|40.6|-20.3|-33.3|both pass|higher for 40-49
+age band|active in 2013|40-49 vs 50-59|United Kingdom|498|298|59.6|43.3|-16.3|-27.4|both pass|higher for 40-49
+age band|active in 2013|40-49 vs 50-59|United States|1908|1341|49.6|38.2|-11.5|-23.1|both pass|higher for 40-49
+age band|active in 2013|50-59 vs 60-69|Australia|473|253|62.4|46.2|-16.1|-25.9|both pass|higher for 50-59
+age band|active in 2013|50-59 vs 60-69|Canada|259|148|39.0|25.7|-13.3|-34.2|both pass|higher for 50-59
+age band|active in 2013|50-59 vs 60-69|France|254|124|32.7|25.0|-7.7|-23.5|both pass|higher for 50-59
+age band|active in 2013|50-59 vs 60-69|Germany|266|116|40.6|46.6|6.0|14.7|both pass|higher for 60-69
+age band|active in 2013|50-59 vs 60-69|United Kingdom|298|160|43.3|42.5|-.8|-1.8|both pass|higher for 50-59
+age band|active in 2013|50-59 vs 60-69|United States|1341|713|38.2|33.5|-4.7|-12.2|both pass|higher for 50-59
+age band|active in 2013|60-69 vs 70-89|Australia|253|43|46.2|14.0|-32.3|-69.8|not interpreted (<100 customers)|higher for 60-69
+age band|active in 2013|60-69 vs 70-89|Canada|148|35|25.7|28.6|2.9|11.3|not interpreted (<100 customers)|higher for 70-89
+age band|active in 2013|60-69 vs 70-89|France|124|31|25.0|.0|-25.0|-100.0|not interpreted (<100 customers)|higher for 60-69
+age band|active in 2013|60-69 vs 70-89|Germany|116|35|46.6|2.9|-43.7|-93.9|not interpreted (<100 customers)|higher for 60-69
+age band|active in 2013|60-69 vs 70-89|United Kingdom|160|31|42.5|3.2|-39.3|-92.4|not interpreted (<100 customers)|higher for 60-69
+age band|active in 2013|60-69 vs 70-89|United States|713|193|33.5|25.9|-7.6|-22.7|both pass|higher for 60-69
+Warning: The join order has been enforced because a local join hint is used.
+--- B3. BIKE SHARE: K OF N + RANGE BY PAIR AND BASIS (N = NAMED COUNTRIES WHERE BOTH CELLS PASS; N/A EXCLUDED) ---
+attribute|basis|pair|n|named_countries_failing_minimum|k_higher_for_first|k_higher_for_second|k_equal|min_difference_pp|max_difference_pp|min_relative_difference_pct|max_relative_difference_pct|status
+---------|-----|----|-|-------------------------------|------------------|-------------------|-------|-----------------|-----------------|---------------------------|---------------------------|------
+gender|whole data|Female vs Male|6|0|4|2|0|-6.4|3.9|-11.9|9.0|summarized
+gender|active in 2013|Female vs Male|6|0|5|1|0|-6.4|3.8|-11.5|8.8|summarized
+marital status|whole data|Married vs Single|6|0|3|3|0|-5.4|17.0|-11.2|32.7|summarized
+marital status|active in 2013|Married vs Single|6|0|3|3|0|-7.0|16.7|-14.2|31.6|summarized
+age band|whole data|under 30 vs 30-39|6|0|2|4|0|-20.7|21.4|-25.1|51.9|summarized
+age band|whole data|30-39 vs 40-49|6|0|4|2|0|-9.6|6.6|-15.6|12.5|summarized
+age band|whole data|40-49 vs 50-59|6|0|5|1|0|-20.6|9.3|-34.5|17.9|summarized
+age band|whole data|50-59 vs 60-69|6|0|4|2|0|-16.2|4.7|-38.3|12.1|summarized
+age band|whole data|60-69 vs 70-89|1|5|1|0|0|-8.6|-8.6|-25.9|-25.9|not summarized (age pair; no stop)
+age band|active in 2013|under 30 vs 30-39|6|0|2|4|0|-20.5|22.6|-24.7|54.4|summarized
+age band|active in 2013|30-39 vs 40-49|6|0|3|3|0|-9.7|7.0|-15.6|12.9|summarized
+age band|active in 2013|40-49 vs 50-59|6|0|5|1|0|-20.3|9.7|-33.3|18.5|summarized
+age band|active in 2013|50-59 vs 60-69|6|0|5|1|0|-16.1|6.0|-34.2|14.7|summarized
+age band|active in 2013|60-69 vs 70-89|1|5|1|0|0|-7.6|-7.6|-22.7|-22.7|not summarized (age pair; no stop)
+Warning: The join order has been enforced because a local join hint is used.
+--- D1. 2013 AOV BY ATTRIBUTE VALUE, COUNTRY AND CUSTOMER GROUP ---
+ALL COUNTRIES rows: mixes countries, comparable only if amounts are in one currency, which the data cannot show (not read). revenue_per_customer_not_read: printed, not read.
+attribute|customer_group|value|country|customers|orders|revenue|aov|revenue_per_customer_not_read|reading
+---------|--------------|-----|-------|---------|------|-------|---|-----------------------------|-------
+gender|Bike customer|Female|ALL COUNTRIES|4325|4905|7950897|1620.98|1838.36|mixes countries (not read)
+gender|Bike customer|Female|Australia|1073|1289|2183543|1693.98|2034.99|interpreted (within this country and group)
+gender|Bike customer|Female|Canada|261|295|481432|1631.97|1844.57|interpreted (within this country and group)
+gender|Bike customer|Female|France|361|450|718556|1596.79|1990.46|interpreted (within this country and group)
+gender|Bike customer|Female|Germany|461|575|935413|1626.81|2029.10|interpreted (within this country and group)
+gender|Bike customer|Female|United Kingdom|498|618|973736|1575.62|1955.29|interpreted (within this country and group)
+gender|Bike customer|Female|United States|1580|1587|2541692|1601.57|1608.67|interpreted (within this country and group)
+gender|Bike customer|Female|N/A|91|91|116525|1280.49|1280.49|not a country (not read)
+gender|Bike customer|Male|ALL COUNTRIES|4254|4797|7802814|1626.60|1834.23|mixes countries (not read)
+gender|Bike customer|Male|Australia|1071|1261|2054996|1629.66|1918.76|interpreted (within this country and group)
+gender|Bike customer|Male|Canada|252|289|482152|1668.35|1913.30|interpreted (within this country and group)
+gender|Bike customer|Male|France|405|494|812434|1644.60|2006.01|interpreted (within this country and group)
+gender|Bike customer|Male|Germany|424|511|788695|1543.43|1860.13|interpreted (within this country and group)
+gender|Bike customer|Male|United Kingdom|523|655|1088004|1661.07|2080.31|interpreted (within this country and group)
+gender|Bike customer|Male|United States|1512|1520|2484202|1634.34|1642.99|interpreted (within this country and group)
+gender|Bike customer|Male|N/A|67|67|92331|1378.07|1378.07|not a country (not read)
+gender|Bike customer|N/A|ALL COUNTRIES|4|4|9687|2421.75|2421.75|mixes countries (not read)
+gender|Bike customer|N/A|United Kingdom|4|4|9687|2421.75|2421.75|not interpreted (flag or missing row)
+gender|No bikes customer|Female|ALL COUNTRIES|4272|5613|285888|50.93|66.92|mixes countries (not read)
+gender|No bikes customer|Female|Australia|674|1031|49950|48.45|74.11|interpreted (within this country and group)
+gender|No bikes customer|Female|Canada|421|1062|57746|54.37|137.16|interpreted (within this country and group)
+gender|No bikes customer|Female|France|473|504|24080|47.78|50.91|interpreted (within this country and group)
+gender|No bikes customer|Female|Germany|373|375|17665|47.11|47.36|interpreted (within this country and group)
+gender|No bikes customer|Female|United Kingdom|408|537|26043|48.50|63.83|interpreted (within this country and group)
+gender|No bikes customer|Female|United States|1859|2040|106842|52.37|57.47|interpreted (within this country and group)
+gender|No bikes customer|Female|N/A|64|64|3562|55.66|55.66|not a country (not read)
+gender|No bikes customer|Male|ALL COUNTRIES|4569|5964|300268|50.35|65.72|mixes countries (not read)
+gender|No bikes customer|Male|Australia|714|1059|50370|47.56|70.55|interpreted (within this country and group)
+gender|No bikes customer|Male|Canada|468|1210|64252|53.10|137.29|interpreted (within this country and group)
+gender|No bikes customer|Male|France|455|466|23049|49.46|50.66|interpreted (within this country and group)
+gender|No bikes customer|Male|Germany|443|448|19918|44.46|44.96|interpreted (within this country and group)
+gender|No bikes customer|Male|United Kingdom|434|563|26258|46.64|60.50|interpreted (within this country and group)
+gender|No bikes customer|Male|United States|1957|2120|112172|52.91|57.32|interpreted (within this country and group)
+gender|No bikes customer|Male|N/A|98|98|4249|43.36|43.36|not a country (not read)
+gender|No bikes customer|N/A|ALL COUNTRIES|3|4|282|70.50|94.00|mixes countries (not read)
+gender|No bikes customer|N/A|France|2|2|149|74.50|74.50|not interpreted (flag or missing row)
+gender|No bikes customer|N/A|United States|1|2|133|66.50|133.00|not interpreted (flag or missing row)
+marital status|Bike customer|Married|ALL COUNTRIES|4394|5053|8345431|1651.58|1899.28|mixes countries (not read)
+marital status|Bike customer|Married|Australia|990|1171|1919981|1639.61|1939.37|interpreted (within this country and group)
+marital status|Bike customer|Married|Canada|282|322|518368|1609.84|1838.18|interpreted (within this country and group)
+marital status|Bike customer|Married|France|372|508|872137|1716.81|2344.45|interpreted (within this country and group)
+marital status|Bike customer|Married|Germany|436|580|980167|1689.94|2248.09|interpreted (within this country and group)
+marital status|Bike customer|Married|United Kingdom|565|719|1236378|1719.58|2188.28|interpreted (within this country and group)
+marital status|Bike customer|Married|United States|1661|1665|2702722|1623.26|1627.17|interpreted (within this country and group)
+marital status|Bike customer|Married|N/A|88|88|115678|1314.52|1314.52|not a country (not read)
+marital status|Bike customer|Single|ALL COUNTRIES|4189|4653|7417967|1594.23|1770.82|mixes countries (not read)
+marital status|Bike customer|Single|Australia|1154|1379|2318558|1681.33|2009.15|interpreted (within this country and group)
+marital status|Bike customer|Single|Canada|231|262|445216|1699.30|1927.34|interpreted (within this country and group)
+marital status|Bike customer|Single|France|394|436|658853|1511.13|1672.22|interpreted (within this country and group)
+marital status|Bike customer|Single|Germany|449|506|743941|1470.24|1656.88|interpreted (within this country and group)
+marital status|Bike customer|Single|United Kingdom|460|558|835049|1496.50|1815.32|interpreted (within this country and group)
+marital status|Bike customer|Single|United States|1431|1442|2323172|1611.08|1623.46|interpreted (within this country and group)
+marital status|Bike customer|Single|N/A|70|70|93178|1331.11|1331.11|not a country (not read)
+marital status|No bikes customer|Married|ALL COUNTRIES|5085|6828|346217|50.71|68.09|mixes countries (not read)
+marital status|No bikes customer|Married|Australia|883|1358|65047|47.90|73.67|interpreted (within this country and group)
+marital status|No bikes customer|Married|Canada|539|1412|75963|53.80|140.93|interpreted (within this country and group)
+marital status|No bikes customer|Married|France|387|422|20515|48.61|53.01|interpreted (within this country and group)
+marital status|No bikes customer|Married|Germany|394|398|17978|45.17|45.63|interpreted (within this country and group)
+marital status|No bikes customer|Married|United Kingdom|445|580|27222|46.93|61.17|interpreted (within this country and group)
+marital status|No bikes customer|Married|United States|2311|2532|133593|52.76|57.81|interpreted (within this country and group)
+marital status|No bikes customer|Married|N/A|126|126|5899|46.82|46.82|not a country (not read)
+marital status|No bikes customer|Single|ALL COUNTRIES|3759|4753|240221|50.54|63.91|mixes countries (not read)
+marital status|No bikes customer|Single|Australia|505|732|35273|48.19|69.85|interpreted (within this country and group)
+marital status|No bikes customer|Single|Canada|350|860|46035|53.53|131.53|interpreted (within this country and group)
+marital status|No bikes customer|Single|France|543|550|26763|48.66|49.29|interpreted (within this country and group)
+marital status|No bikes customer|Single|Germany|422|425|19605|46.13|46.46|interpreted (within this country and group)
+marital status|No bikes customer|Single|United Kingdom|397|520|25079|48.23|63.17|interpreted (within this country and group)
+marital status|No bikes customer|Single|United States|1506|1630|85554|52.49|56.81|interpreted (within this country and group)
+marital status|No bikes customer|Single|N/A|36|36|1912|53.11|53.11|not a country (not read)
+age band|Bike customer|under 30|ALL COUNTRIES|901|983|1368185|1391.85|1518.52|mixes countries (not read)
+age band|Bike customer|under 30|Australia|395|441|563977|1278.86|1427.79|age: printed, not interpreted
+age band|Bike customer|under 30|Canada|42|45|62169|1381.53|1480.21|age: printed, not interpreted
+age band|Bike customer|under 30|France|63|70|105757|1510.81|1678.68|age: printed, not interpreted
+age band|Bike customer|under 30|Germany|81|90|129864|1442.93|1603.26|age: printed, not interpreted
+age band|Bike customer|under 30|United Kingdom|62|79|125773|1592.06|2028.60|age: printed, not interpreted
+age band|Bike customer|under 30|United States|244|244|365542|1498.12|1498.12|age: printed, not interpreted
+age band|Bike customer|under 30|N/A|14|14|15103|1078.79|1078.79|not a country (not read)
+age band|Bike customer|30-39|ALL COUNTRIES|3314|3708|6077965|1639.15|1834.03|mixes countries (not read)
+age band|Bike customer|30-39|Australia|810|988|1897209|1920.25|2342.23|age: printed, not interpreted
+age band|Bike customer|30-39|Canada|165|178|273194|1534.80|1655.72|age: printed, not interpreted
+age band|Bike customer|30-39|France|363|414|621886|1502.14|1713.18|age: printed, not interpreted
+age band|Bike customer|30-39|Germany|361|433|645604|1491.00|1788.38|age: printed, not interpreted
+age band|Bike customer|30-39|United Kingdom|467|542|816085|1505.69|1747.51|age: printed, not interpreted
+age band|Bike customer|30-39|United States|1096|1101|1749767|1589.25|1596.50|age: printed, not interpreted
+age band|Bike customer|30-39|N/A|52|52|74220|1427.31|1427.31|not a country (not read)
+age band|Bike customer|40-49|ALL COUNTRIES|2464|2792|4562142|1634.01|1851.52|mixes countries (not read)
+age band|Bike customer|40-49|Australia|518|632|1128789|1786.06|2179.13|age: printed, not interpreted
+age band|Bike customer|40-49|Canada|157|181|301344|1664.88|1919.39|age: printed, not interpreted
+age band|Bike customer|40-49|France|225|264|404650|1532.77|1798.44|age: printed, not interpreted
+age band|Bike customer|40-49|Germany|279|335|501832|1498.01|1798.68|age: printed, not interpreted
+age band|Bike customer|40-49|United Kingdom|297|385|613761|1594.18|2066.54|age: printed, not interpreted
+age band|Bike customer|40-49|United States|947|954|1556465|1631.51|1643.57|age: printed, not interpreted
+age band|Bike customer|40-49|N/A|41|41|55301|1348.80|1348.80|not a country (not read)
+age band|Bike customer|50-59|ALL COUNTRIES|1266|1505|2531836|1682.28|1999.87|mixes countries (not read)
+age band|Bike customer|50-59|Australia|295|347|457851|1319.46|1552.04|age: printed, not interpreted
+age band|Bike customer|50-59|Canada|101|120|211397|1761.64|2093.04|age: printed, not interpreted
+age band|Bike customer|50-59|France|83|143|299661|2095.53|3610.37|age: printed, not interpreted
+age band|Bike customer|50-59|Germany|108|161|334532|2077.84|3097.52|age: printed, not interpreted
+age band|Bike customer|50-59|United Kingdom|129|183|363794|1987.95|2820.11|age: printed, not interpreted
+age band|Bike customer|50-59|United States|512|513|814465|1587.65|1590.75|age: printed, not interpreted
+age band|Bike customer|50-59|N/A|38|38|50136|1319.37|1319.37|not a country (not read)
+age band|Bike customer|60-69|ALL COUNTRIES|559|631|1054804|1671.64|1886.95|mixes countries (not read)
+age band|Bike customer|60-69|Australia|117|129|167319|1297.05|1430.08|age: printed, not interpreted
+age band|Bike customer|60-69|Canada|38|49|94938|1937.51|2498.37|age: printed, not interpreted
+age band|Bike customer|60-69|France|31|52|96621|1858.10|3116.81|age: printed, not interpreted
+age band|Bike customer|60-69|Germany|54|65|108667|1671.80|2012.35|age: printed, not interpreted
+age band|Bike customer|60-69|United Kingdom|68|84|145851|1736.32|2144.87|age: printed, not interpreted
+age band|Bike customer|60-69|United States|239|240|429769|1790.70|1798.20|age: printed, not interpreted
+age band|Bike customer|60-69|N/A|12|12|11639|969.92|969.92|not a country (not read)
+age band|Bike customer|70-89|ALL COUNTRIES|69|73|143160|1961.10|2074.78|mixes countries (not read)
+age band|Bike customer|70-89|Australia|6|8|13366|1670.75|2227.67|age: printed, not interpreted
+age band|Bike customer|70-89|Canada|10|11|20542|1867.45|2054.20|age: printed, not interpreted
+age band|Bike customer|70-89|Germany|1|1|2395|2395.00|2395.00|age: printed, not interpreted
+age band|Bike customer|70-89|United Kingdom|1|1|2375|2375.00|2375.00|age: printed, not interpreted
+age band|Bike customer|70-89|United States|50|51|102025|2000.49|2040.50|age: printed, not interpreted
+age band|Bike customer|70-89|N/A|1|1|2457|2457.00|2457.00|not a country (not read)
+age band|Bike customer|Unknown: no birthdate|ALL COUNTRIES|10|14|25306|1807.57|2530.60|mixes countries (not read)
+age band|Bike customer|Unknown: no birthdate|Australia|3|5|10028|2005.60|3342.67|not interpreted (flag or missing row)
+age band|Bike customer|Unknown: no birthdate|France|1|1|2415|2415.00|2415.00|not interpreted (flag or missing row)
+age band|Bike customer|Unknown: no birthdate|Germany|1|1|1214|1214.00|1214.00|not interpreted (flag or missing row)
+age band|Bike customer|Unknown: no birthdate|United Kingdom|1|3|3788|1262.67|3788.00|not interpreted (flag or missing row)
+age band|Bike customer|Unknown: no birthdate|United States|4|4|7861|1965.25|1965.25|not interpreted (flag or missing row)
+age band|No bikes customer|under 30|ALL COUNTRIES|671|868|43803|50.46|65.28|mixes countries (not read)
+age band|No bikes customer|under 30|Australia|82|118|5556|47.08|67.76|age: printed, not interpreted
+age band|No bikes customer|under 30|Canada|76|185|9137|49.39|120.22|age: printed, not interpreted
+age band|No bikes customer|under 30|France|85|85|4095|48.18|48.18|age: printed, not interpreted
+age band|No bikes customer|under 30|Germany|68|68|3338|49.09|49.09|age: printed, not interpreted
+age band|No bikes customer|under 30|United Kingdom|87|122|6414|52.57|73.72|age: printed, not interpreted
+age band|No bikes customer|under 30|United States|259|276|14635|53.03|56.51|age: printed, not interpreted
+age band|No bikes customer|under 30|N/A|14|14|628|44.86|44.86|not a country (not read)
+age band|No bikes customer|30-39|ALL COUNTRIES|2808|3845|195554|50.86|69.64|mixes countries (not read)
+age band|No bikes customer|30-39|Australia|489|775|37129|47.91|75.93|age: printed, not interpreted
+age band|No bikes customer|30-39|Canada|276|802|43129|53.78|156.26|age: printed, not interpreted
+age band|No bikes customer|30-39|France|298|328|17079|52.07|57.31|age: printed, not interpreted
+age band|No bikes customer|30-39|Germany|308|308|14748|47.88|47.88|age: printed, not interpreted
+age band|No bikes customer|30-39|United Kingdom|260|330|15355|46.53|59.06|age: printed, not interpreted
+age band|No bikes customer|30-39|United States|1148|1273|66932|52.58|58.30|age: printed, not interpreted
+age band|No bikes customer|30-39|N/A|29|29|1182|40.76|40.76|not a country (not read)
+age band|No bikes customer|40-49|ALL COUNTRIES|2349|3102|158292|51.03|67.39|mixes countries (not read)
+age band|No bikes customer|40-49|Australia|466|707|34409|48.67|73.84|age: printed, not interpreted
+age band|No bikes customer|40-49|Canada|244|579|32143|55.51|131.73|age: printed, not interpreted
+age band|No bikes customer|40-49|France|244|249|11972|48.08|49.07|age: printed, not interpreted
+age band|No bikes customer|40-49|Germany|179|180|7582|42.12|42.36|age: printed, not interpreted
+age band|No bikes customer|40-49|United Kingdom|201|270|12901|47.78|64.18|age: printed, not interpreted
+age band|No bikes customer|40-49|United States|961|1063|56552|53.20|58.85|age: printed, not interpreted
+age band|No bikes customer|40-49|N/A|54|54|2733|50.61|50.61|not a country (not read)
+age band|No bikes customer|50-59|ALL COUNTRIES|1699|2143|105199|49.09|61.92|mixes countries (not read)
+age band|No bikes customer|50-59|Australia|178|252|11886|47.17|66.78|age: printed, not interpreted
+age band|No bikes customer|50-59|Canada|158|417|21609|51.82|136.77|age: printed, not interpreted
+age band|No bikes customer|50-59|France|171|174|7523|43.24|43.99|age: printed, not interpreted
+age band|No bikes customer|50-59|Germany|158|163|7161|43.93|45.32|age: printed, not interpreted
+age band|No bikes customer|50-59|United Kingdom|169|216|10036|46.46|59.38|age: printed, not interpreted
+age band|No bikes customer|50-59|United States|829|885|45010|50.86|54.29|age: printed, not interpreted
+age band|No bikes customer|50-59|N/A|36|36|1974|54.83|54.83|not a country (not read)
+age band|No bikes customer|60-69|ALL COUNTRIES|989|1240|64272|51.83|64.99|mixes countries (not read)
+age band|No bikes customer|60-69|Australia|136|191|8811|46.13|64.79|age: printed, not interpreted
+age band|No bikes customer|60-69|Canada|110|243|13132|54.04|119.38|age: printed, not interpreted
+age band|No bikes customer|60-69|France|93|93|4735|50.91|50.91|age: printed, not interpreted
+age band|No bikes customer|60-69|Germany|62|63|2370|37.62|38.23|age: printed, not interpreted
+age band|No bikes customer|60-69|United Kingdom|92|120|5814|48.45|63.20|age: printed, not interpreted
+age band|No bikes customer|60-69|United States|474|508|28490|56.08|60.11|age: printed, not interpreted
+age band|No bikes customer|60-69|N/A|22|22|920|41.82|41.82|not a country (not read)
+age band|No bikes customer|70-89|ALL COUNTRIES|307|357|17794|49.84|57.96|mixes countries (not read)
+age band|No bikes customer|70-89|Australia|37|47|2529|53.81|68.35|age: printed, not interpreted
+age band|No bikes customer|70-89|Canada|25|46|2848|61.91|113.92|age: printed, not interpreted
+age band|No bikes customer|70-89|France|31|31|1348|43.48|43.48|age: printed, not interpreted
+age band|No bikes customer|70-89|Germany|34|34|1825|53.68|53.68|age: printed, not interpreted
+age band|No bikes customer|70-89|United Kingdom|30|38|1534|40.37|51.13|age: printed, not interpreted
+age band|No bikes customer|70-89|United States|143|154|7336|47.64|51.30|age: printed, not interpreted
+age band|No bikes customer|70-89|N/A|7|7|374|53.43|53.43|not a country (not read)
+age band|No bikes customer|birthdate before 1924 (data-quality flag)|ALL COUNTRIES|15|16|937|58.56|62.47|mixes countries (not read)
+age band|No bikes customer|birthdate before 1924 (data-quality flag)|France|6|6|235|39.17|39.17|not interpreted (flag or missing row)
+age band|No bikes customer|birthdate before 1924 (data-quality flag)|Germany|5|5|366|73.20|73.20|not interpreted (flag or missing row)
+age band|No bikes customer|birthdate before 1924 (data-quality flag)|United Kingdom|3|4|247|61.75|82.33|not interpreted (flag or missing row)
+age band|No bikes customer|birthdate before 1924 (data-quality flag)|United States|1|1|89|89.00|89.00|not interpreted (flag or missing row)
+age band|No bikes customer|Unknown: no birthdate|ALL COUNTRIES|6|10|587|58.70|97.83|mixes countries (not read)
+age band|No bikes customer|Unknown: no birthdate|France|2|6|291|48.50|145.50|not interpreted (flag or missing row)
+age band|No bikes customer|Unknown: no birthdate|Germany|2|2|193|96.50|96.50|not interpreted (flag or missing row)
+age band|No bikes customer|Unknown: no birthdate|United States|2|2|103|51.50|51.50|not interpreted (flag or missing row)
+Warning: The join order has been enforced because a local join hint is used.
+--- D2. 2013 AOV PAIRS BY COUNTRY AND CUSTOMER GROUP, GENDER AND MARITAL STATUS (DIFFERENCE = SECOND MINUS FIRST) ---
+difference_aov: printed per country; not summarized across countries (amounts may be in different currencies).
+attribute|customer_group|pair|country|first_customers|first_orders|second_customers|second_orders|first_aov|second_aov|difference_aov|relative_difference_pct|minimum|direction
+---------|--------------|----|-------|---------------|------------|----------------|-------------|---------|----------|--------------|-----------------------|-------|---------
+gender|Bike customer|Female vs Male|Australia|1073|1289|1071|1261|1693.98|1629.66|-64.33|-3.8|both pass|higher for Female
+gender|Bike customer|Female vs Male|Canada|261|295|252|289|1631.97|1668.35|36.37|2.2|both pass|higher for Male
+gender|Bike customer|Female vs Male|France|361|450|405|494|1596.79|1644.60|47.81|3.0|both pass|higher for Male
+gender|Bike customer|Female vs Male|Germany|461|575|424|511|1626.81|1543.43|-83.37|-5.1|both pass|higher for Female
+gender|Bike customer|Female vs Male|United Kingdom|498|618|523|655|1575.62|1661.07|85.45|5.4|both pass|higher for Male
+gender|Bike customer|Female vs Male|United States|1580|1587|1512|1520|1601.57|1634.34|32.77|2.0|both pass|higher for Male
+gender|No bikes customer|Female vs Male|Australia|674|1031|714|1059|48.45|47.56|-.88|-1.8|both pass|higher for Female
+gender|No bikes customer|Female vs Male|Canada|421|1062|468|1210|54.37|53.10|-1.27|-2.3|both pass|higher for Female
+gender|No bikes customer|Female vs Male|France|473|504|455|466|47.78|49.46|1.68|3.5|both pass|higher for Male
+gender|No bikes customer|Female vs Male|Germany|373|375|443|448|47.11|44.46|-2.65|-5.6|both pass|higher for Female
+gender|No bikes customer|Female vs Male|United Kingdom|408|537|434|563|48.50|46.64|-1.86|-3.8|both pass|higher for Female
+gender|No bikes customer|Female vs Male|United States|1859|2040|1957|2120|52.37|52.91|.54|1.0|both pass|higher for Male
+marital status|Bike customer|Married vs Single|Australia|990|1171|1154|1379|1639.61|1681.33|41.72|2.5|both pass|higher for Single
+marital status|Bike customer|Married vs Single|Canada|282|322|231|262|1609.84|1699.30|89.46|5.6|both pass|higher for Single
+marital status|Bike customer|Married vs Single|France|372|508|394|436|1716.81|1511.13|-205.67|-12.0|both pass|higher for Married
+marital status|Bike customer|Married vs Single|Germany|436|580|449|506|1689.94|1470.24|-219.70|-13.0|both pass|higher for Married
+marital status|Bike customer|Married vs Single|United Kingdom|565|719|460|558|1719.58|1496.50|-223.08|-13.0|both pass|higher for Married
+marital status|Bike customer|Married vs Single|United States|1661|1665|1431|1442|1623.26|1611.08|-12.18|-.8|both pass|higher for Married
+marital status|No bikes customer|Married vs Single|Australia|883|1358|505|732|47.90|48.19|.29|.6|both pass|higher for Single
+marital status|No bikes customer|Married vs Single|Canada|539|1412|350|860|53.80|53.53|-.27|-.5|both pass|higher for Married
+marital status|No bikes customer|Married vs Single|France|387|422|543|550|48.61|48.66|.05|.1|both pass|higher for Single
+marital status|No bikes customer|Married vs Single|Germany|394|398|422|425|45.17|46.13|.96|2.1|both pass|higher for Single
+marital status|No bikes customer|Married vs Single|United Kingdom|445|580|397|520|46.93|48.23|1.29|2.8|both pass|higher for Single
+marital status|No bikes customer|Married vs Single|United States|2311|2532|1506|1630|52.76|52.49|-.27|-.5|both pass|higher for Married
+Warning: The join order has been enforced because a local join hint is used.
+--- D3. 2013 AOV: K OF N + RANGE OF THE RELATIVE DIFFERENCE BY PAIR AND CUSTOMER GROUP (N/A EXCLUDED) ---
+attribute|customer_group|pair|n|named_countries_failing_minimum|k_higher_for_first|k_higher_for_second|k_equal|min_relative_difference_pct|max_relative_difference_pct|status
+---------|--------------|----|-|-------------------------------|------------------|-------------------|-------|---------------------------|---------------------------|------
+gender|Bike customer|Female vs Male|6|0|2|4|0|-5.1|5.4|summarized
+gender|No bikes customer|Female vs Male|6|0|4|2|0|-5.6|3.5|summarized
+marital status|Bike customer|Married vs Single|6|0|4|2|0|-13.0|5.6|summarized
+marital status|No bikes customer|Married vs Single|6|0|2|4|0|-.5|2.8|summarized
+Warning: The join order has been enforced because a local join hint is used.
+--- E. CONTROL TOTALS ---
+check_name|actual_value|expected_value|status
+----------|------------|--------------|------
+lines (after the join to gold.dim_customers)|60398|60398|OK
+orders (after the join)|27659|27659|OK
+revenue (after the join)|29356250|29356250|OK
+units (after the join)|60423|60423|OK
+customers (distinct customer_key in the fact table)|18484|18484|OK
+customers (rows in gold.dim_customers)|18484|18484|OK
+customers (distinct customer_id in gold.dim_customers)|18484|18484|OK
+customer_key to customer_id 1:1 (distinct customer_id after the join)|18484|18484|OK
+lines without a row in gold.dim_customers|0|0|OK
+gender partition Female + Male + N/A (whole data)|18484|18484|OK
+gender N/A (7.12; Q0 profile)|15|15|OK
+marital-status partition Married + Single (whole data)|18484|18484|OK
+age-band partition, nine rows (whole data)|18484|18484|OK
+flag band (birthdate before 1924)|15|15|OK
+birthdates before 1924 in gold.dim_customers (7.3)|15|15|OK
+Unknown: no birthdate|16|16|OK
+NULL birthdates in gold.dim_customers (7.3)|16|16|OK
+No dated order|2|2|OK
+overlap: no birthdate and no dated order|0|0|OK
+overlap: birthdate before 1924 and no dated order|0|0|OK
+customers 90 or older by exact age outside the flag band|0|0|OK
+Bike customers, whole data (Q3 section F2)|9132|9132|OK
+No bikes customers, whole data (Q3 section F2)|9352|9352|OK
+customers in both groups|0|0|OK
+active customers 2011 (Q4 section A)|2216|2216|OK
+active customers 2012 (Q4 section A)|3255|3255|OK
+active customers 2013 (Q4 section A)|17427|17427|OK
+Bike customers active in 2013 (Q4 section C1)|8583|8583|OK
+No bikes customers active in 2013 (Q4 section C1)|8844|8844|OK
+gender partition, active in 2013|17427|17427|OK
+marital-status partition, active in 2013|17427|17427|OK
+age-band partition, active in 2013|17427|17427|OK
+2013 orders in the gender partition (Q1 section A)|21287|21287|OK
+2013 revenue in the gender partition (Q1 section A)|16349836|16349836|OK
+2013 orders in the marital-status partition (Q1 section A)|21287|21287|OK
+2013 revenue in the marital-status partition (Q1 section A)|16349836|16349836|OK
