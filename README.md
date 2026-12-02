@@ -203,14 +203,20 @@ data-warehouse-project/
 ├── analysis/
 │   ├── 00_data_profile.sql
 │   ├── 01_revenue_trends.sql
+│   ├── 02_plan.md
 │   ├── 02_product_mix.sql
+│   ├── 03_plan.md
 │   ├── 03_repeat_purchasing.sql
+│   ├── 04_plan.md
 │   ├── 04_revenue_concentration.sql
+│   ├── 05_plan.md
 │   ├── 05_geography.sql
+│   ├── 06_plan.md
 │   ├── 06_demographics.sql
 │   ├── questions.md
 │   ├── findings.md
-│   └── output/
+│   ├── output/
+│   └── reviews/
 │
 ├── docs/
 │   ├── data_flow.drawio

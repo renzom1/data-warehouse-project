@@ -79,9 +79,11 @@ A new convention that affects how data is interpreted goes into [decision 7](doc
    - Before presenting the section, run the [`findings-verifier`](.claude/agents/findings-verifier.md) subagent on it ("verify section QN of analysis/findings.md"). Fix every `error` and `warning` it reports, then run it again on the whole section (not only the edited lines). `note` items do not block; fix them only when the fix is simple and adds no new claim.
    - **At most 3 verifier passes.** Stop earlier when a pass reports no `error` or `warning`. If the third pass still reports any, stop and give the author that report with what you fixed in each pass; the author decides. Each rewrite of interpretive text can add new issues, so check every fix (yours or the verifier's) against the output before applying it, and prefer removing or narrowing a claim over adding a new one.
    - Give the author the last verifier report.
+   - Then run the conclusions-reviewer once on the whole section and apply only the points the author approves; the verifier is not re-run after these edits if its three passes are used.
+   - Save every subagent report as returned in analysis/reviews/ (0N_plan_review.md, 0N_findings_verifier.md, 0N_findings_review.md) and give the author the path.
 5. The question's row in [`analysis/questions.md`](analysis/questions.md) is moved to Answered with its one-line answer, the [README analysis table](README.md#analytical-layer) and [Current status](#current-status) are updated, as is [decision 7](docs/decisions.md#7-analytical-conventions-established-by-the-data-profiling) if a new convention was introduced.
 
-Before writing a new analysis script, pick or add its question in [`analysis/questions.md`](analysis/questions.md), then present a short plan (question, metrics, method, expected sections) and wait for the author's OK. That plan is the main point of review. After it is approved, implement without stopping for small details.
+Before writing a new analysis script, pick or add its question in [`analysis/questions.md`](analysis/questions.md), then present a short plan (question, metrics, method, expected sections) and wait for the author's OK. Run the conclusions-reviewer on the plan first and give the author its report. That plan is the main point of review. After it is approved, implement without stopping for small details.
 
 ### A pipeline change (Bronze / Silver / Gold / sources) is done when
 
@@ -127,4 +129,5 @@ When the author corrects a mistake, record the lesson where it will prevent a re
 
 - SQL: readable, one logical responsibility per script, `/* ... */` block comments that explain why. Make the question and metric definitions easy to find in analytical SQL.
 - English for documentation, filenames and code.
+- Write to the author in English.
 - Git: no commits unless asked. Check `git status` before significant changes. Keep changes focused. Commit messages describe the actual change.

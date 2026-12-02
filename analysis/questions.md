@@ -5,6 +5,7 @@ The register of the questions this analytical layer sets out to answer. Each que
 * **Status:** `answered` (script run, findings written and verified), `open` (not started), `proposed` (candidate, scope not confirmed with the author).
 * **Answer in one line:** only what the data shows, at the same level of certainty as `findings.md`. Anything inferred or hypothetical is marked as such, and the full qualification is in the findings section.
 * Before writing a new script, add or pick its question here, then present the plan ([`CLAUDE.md`, Definition of done](../CLAUDE.md#definition-of-done)).
+* Q1-Q3 were answered before this register existed, so their findings headings keep the earlier wording and do not quote the register's wording exactly.
 
 ## Answered
 
