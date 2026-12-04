@@ -12,6 +12,10 @@ The project focuses on data integration, transformation and validation, dimensio
 
 The analysis covers 2011 to 2013. Exact figures and their limits are in [`analysis/findings.md`](analysis/findings.md).
 
+![Power BI page: orders and average order value by year, orders with and without a bike, and units against revenue by category](reports/key_findings.png)
+
+Power BI file: [reports/key_findings.pbix](reports/key_findings.pbix). Its data comes from [reports/key_findings.sql](reports/key_findings.sql).
+
 * **Orders grew while the average order shrank.** From 2011 to 2013, orders went from 2,216 to 21,287 and revenue from 7 to 16 million (with a dip to 6 million in 2012), while the average order value fell from 3,193 to 768.
 * **In 2013, more than half of the orders contained no bike.** They were 54% of orders and less than 4% of revenue: 51 per order on average, against 1,624 for orders with a bike. This shift coincides with the fall in order value from 2012 to 2013, but does not account for all of it.
 * **No customer switches between orders with a bike and orders without one.** Customers who buy bikes often add accessories to the same order, but none of them placed an order without a bike.
@@ -184,6 +188,7 @@ scripts\validate.ps1 -DatabaseName DataWarehouse_Test
 * T-SQL
 * Medallion Architecture
 * Dimensional Modeling
+* Power BI
 * Git / GitHub
 
 ## Repository structure
@@ -243,6 +248,11 @@ data-warehouse-project/
 │   ├── integration_model.png
 │   ├── decisions.md
 │   └── rebuild_baseline.md
+│
+├── reports/
+│   ├── key_findings.pbix
+│   ├── key_findings.png
+│   └── key_findings.sql
 │
 ├── CLAUDE.md
 ├── README.md
