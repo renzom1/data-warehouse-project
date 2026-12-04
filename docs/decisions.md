@@ -404,6 +404,14 @@ The group uses the whole data, so a customer's group in one year can rest on an 
 
 **Justification.** Imputing gender would add an assumption the data cannot test and would move 15 customers into a group by guess. Keeping the category visible, as with country `N/A` (7.11), lets every table reconcile with the customer total.
 
+### 7.13 Product models
+
+**Observed.** `gold.dim_products` has no model column. On the 130 products with sales, `product_number` has the form `PP-CCCC` or `PP-CCCC-SS`. Where the third segment exists, the product name ends with the corresponding attribute (size, colour, volume): a frame size for Bikes, a size for Clothing, a colour for helmets (`HL-U509-B`, `HL-U509-R`; the black helmet is `HL-U509`), a volume for one hydration pack (`HY-1023-70`). The letters are not a uniform code across categories (`B` is Blue in `HL-U509-B` and Black in `BK-M68B`). For Bikes, products of different colours have different codes (`BK-M68B` Mountain-200 Black, `BK-M68S` Mountain-200 Silver). The 130 products with sales form 47 models (Accessories 20, Bikes 20, Clothing 7); 27 models have more than one product and 20 have one (Q7 section A1, `analysis/output/07_composition.txt`).
+
+**Decision.** For analyses at model grain, a product's model is the first two segments of its `product_number` (prefix and code); a third segment is dropped. Attributes come from the current product version, as in 7.8. Every model must have one category, one subcategory and one name stem (the product name before its last "- "), no name stem may occur in more than one model, and every product number must have the form above; the analysis that uses the rule checks this and prints any exception.
+
+**Justification.** Q4 noted (Uncertainty) that product numbers differing only in a suffix may be one model. The rule uses only the source's own coding and needs no list maintained by hand. It follows that coding where it is uneven: helmet colours are merged and bike colours are not, so model-grain ranks depend on how many variants the source codes under one code; a coarser bike grain that merges colours is possible and is not used. A product relaunched under a new code is a new model.
+
 ---
 
 

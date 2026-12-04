@@ -349,7 +349,7 @@ Reading rules used below. A **top p% group** is the k = CEILING(p × N) highest-
 * The customer group (decision 7.10) uses the whole data, so a customer's group in one year can rest on an order of another year. In this data no customer has both a Bike order and a No bikes order (section G), so the group matches the customer's own orders in every year.
 * Rank ties among products are broken by `product_number`; the shares do not change with the tie-break, but the lists can (2013, ranks 3 and 4).
 * A product is a distinct `product_number`, current version only (Q2): a relaunch under a new number counts as two products. Category is the current version's.
-* Product codes that differ only in suffix (for example `BK-M68B-42` / `-46`, or `BK-R93R-44` / `-48`) may be variants of one model. Product shares change with that grain and would differ at model level; no model-level figure was computed.
+* Product codes that differ only in suffix (for example `BK-M68B-42` / `-46`, or `BK-R93R-44` / `-48`) may be variants of one model. Product shares change with that grain and would differ at model level; Q7 regroups products by model (decision 7.13).
 * Revenue is `SUM(sales_amount)` and the currency is unknown. The pattern may reflect how the data was produced.
 
 ### Needs additional data
@@ -649,3 +649,103 @@ Reading rules used below (declared in the plan before the run).
 * Verified birthdates, to replace the data-quality flag of decision 7.3.
 * Documentation of the currency by country, to compare amounts across countries.
 * Information on how the data was generated, to interpret differences between customer groups.
+
+---
+
+## Q7. Which categories, subcategories, products and product models account for the largest shares of units sold and of revenue in each year, and how do the largest products regroup when products sharing the prefix and code of `product_number` are counted as one model (decision 7.13)?
+
+Source: [`07_composition.sql`](07_composition.sql), output in [`output/07_composition.txt`](output/07_composition.txt), plan in [`07_plan.md`](07_plan.md). Sections are cited by letter. Section D reconciles to the control totals (all 74 checks `OK`: 60,398 lines, 27,659 orders, revenue 29,356,250, units 60,423, no fact line without a product; revenue and units by year and by category against Q1 section A and Q2 section C; the product top 10 by revenue against Q4 sections E2 and E3). The model rule is [decision 7.13](../docs/decisions.md#713-product-models): a model is the prefix and code of `product_number` (`BK-M68B-42` belongs to `BK-M68B`). The 130 products with sales form 47 models, 27 of them with more than one product, and no model fails the rule checks (sections A1 and A2).
+
+Reading rules used below (declared in the plan before the run).
+
+* **Within one year only.** A share is a share of that year's units or revenue. Shares are not compared across years, because the products on sale change (Q2 observations 3 and 8).
+* **Ranks are not adjusted for time on sale.** "Months" is the number of months of the year with at least one sale of the product, or of any product of the model.
+* **Model ranks follow the source coding.** They reflect how many products the source codes under one code, so the number of products with sales in the year is shown next to each model.
+* **A list that holds every item is not read.** N is the number of products (or models) with sales in the year, and k / N = 10 / N is the share of items that a list of ten holds.
+* Revenue per unit is not read as a price: it mixes sizes, months and countries. A share of units or revenue is not popularity, profitability or demand.
+
+### Observations
+
+1. **Categories (Q2 section C, cited).** Share of the year's units / share of the year's revenue: in 2011, Bikes 100.0% / 100.0%; in 2012, Bikes 96.2% / 100.0%, Accessories 3.1% / 0.0%, Clothing 0.6% / 0.0%; in 2013, Accessories 65.2% / 4.1%, Bikes 18.4% / 93.9%, Clothing 16.5% / 2.0%.
+
+2. **Subcategories (section B).** In 2011 only two subcategories have sales: Road Bikes (82.18% of units, 81.17% of revenue) and Mountain Bikes (17.82%, 18.83%). In 2012 there are 14; the largest by both measures are Road Bikes (63.53% of units, 60.85% of revenue) and Mountain Bikes (32.32%, 38.74%), and each of the other 12 has at most 1.12% of units and 0.37% of revenue. Eleven of these 12 are Accessories or Clothing, first sold in December 2012 (Q2 observation 3). In 2013 there are 17. The three largest by units and the three largest by revenue are:
+
+   | 2013 subcategory | Category | Units | % of units | % of revenue |
+   |---|---|---|---|---|
+   | Tires and Tubes | Accessories | 16,374 | 31.00 | 1.42 |
+   | Bottles and Cages | Accessories | 7,732 | 14.64 | 0.34 |
+   | Helmets | Accessories | 6,175 | 11.69 | 1.32 |
+   | Mountain Bikes | Bikes | 3,472 | 6.57 | 38.78 |
+   | Road Bikes | Bikes | 4,080 | 7.72 | 31.78 |
+   | Touring Bikes | Bikes | 2,154 | 4.08 | 23.38 |
+
+3. **2011, products (sections C1, C2).** The 10 largest products are the same by revenue and by units, and in the same order. The largest is `BK-R93R-48` (16.94% of revenue, 15.12% of units). By the rule they belong to three models: `BK-R93R` (5 products), `BK-M82B` (3) and `BK-M82S` (2). Each has sales in 12 months, except `BK-M82B-48` (11). Only 10 models have sales in 2011, so the model lists hold every model and are not read.
+
+4. **2012, products and models (sections C1, C2).** The 10 largest products by revenue belong to four models: `BK-M68B` (3 products), `BK-M68S` (3), `BK-R89R` (3) and `BK-R89B` (1). The 10 largest by units belong to the same four (3, 3, 2 and 2). These are also the four largest models by both measures, in this order:
+
+   | 2012 model | Products | Months | Revenue | % of revenue | Units | % of units |
+   |---|---|---|---|---|---|---|
+   | `BK-R89R` | 4 | 12 | 1,433,906 | 24.54 | 605 | 17.81 |
+   | `BK-R89B` | 4 | 12 | 1,285,104 | 22.00 | 588 | 17.31 |
+   | `BK-M68B` | 3 | 12 | 1,158,834 | 19.84 | 564 | 16.60 |
+   | `BK-M68S` | 3 | 12 | 1,102,440 | 18.87 | 531 | 15.63 |
+
+   The largest single product is `BK-M68B-46` by both measures (7.25% of revenue, 6.06% of units), while the largest model is `BK-R89R`. Ranks 5 to 7 are the same by both measures: `BK-R64Y` (5 products), `BK-R50R` (6) and `BK-R50B` (6), each with 12 months. Ranks 8 to 10 have one month with sales, December, in both lists: `BK-T79U` (3 products), `BK-R79Y` (3) and `BK-R19B` (4) by revenue; `HL-U509` (3 products, 26 units), `WB-H098` (1, 18 units) and `BC-M005` (1, 11 units, tied with one model outside the list) by units. These six ranks are not read as volume.
+
+5. **2013, by revenue (section C1).** The largest product is `BK-M68B-42` (5.94% of revenue). The 10 largest products belong to five models, which are also the five largest models. All 10 models in the list are Bikes, and every one has sales in 12 months.
+
+   | 2013 model, by revenue | Products | Products in the product top 10 | Revenue | % of revenue | % of units |
+   |---|---|---|---|---|---|
+   | `BK-M68B` | 3 | 3 | 2,866,455 | 17.53 | 2.36 |
+   | `BK-M68S` | 3 | 3 | 2,793,280 | 17.08 | 2.28 |
+   | `BK-R79Y` | 4 | 2 | 1,571,724 | 9.61 | 1.75 |
+   | `BK-T79U` | 4 | 1 | 1,501,920 | 9.19 | 1.19 |
+   | `BK-T79Y` | 4 | 1 | 1,475,696 | 9.03 | 1.17 |
+
+6. **2013, by units (section C2).** The largest product is `WB-H098` (7.73% of units). No Bike is in the list of products, or in the list of models under the rule of decision 7.13. The 10 largest products belong to eight models, because three of them are the colours of one helmet. Every item has sales in 12 months.
+
+   | 2013 model, by units | Products | Rank among models | Rank among products | Units | % of units | % of revenue |
+   |---|---|---|---|---|---|---|
+   | `HL-U509` (helmet) | 3 | 1 | 5, 7 and 9 | 6,175 | 11.69 | 1.32 |
+   | `WB-H098` (water bottle) | 1 | 2 | 1 | 4,085 | 7.73 | 0.12 |
+   | `PK-7098` (patch kit) | 1 | 3 | 2 | 3,026 | 5.73 | 0.04 |
+   | `TT-M928` (mountain tire tube) | 1 | 4 | 3 | 2,927 | 5.54 | 0.09 |
+   | `TT-R982` (road tire tube) | 1 | 5 | 4 | 2,222 | 4.21 | 0.05 |
+
+   Ranks 6 to 8 are `CA-1098`, `FE-6654` and `BC-M005` (1 product each). Ranks 9 and 10 are `BC-R205` (1 product) and `LJ-0192` (4 products), which have no product in the product list.
+
+7. **Share held by the ten largest items at each grain (sections C1, C2).** Each share is the sum of the ten printed values divided by the year's total (section D). In 2012 the ten models are the seven with 12 months of sales and three with sales only in December, so these shares are not read beyond the effect of the grain.
+
+   | Year, measure | Products: N, k / N | Ten largest products | Models: N, k / N | Ten largest models |
+   |---|---|---|---|---|
+   | 2011, revenue | 37, 27.0% | 6,431,507 / 7,075,088 = 90.9% | 10, 100.0% | not read |
+   | 2011, units | 37, 27.0% | 1,812 / 2,216 = 81.8% | 10, 100.0% | not read |
+   | 2012, revenue | 80, 12.5% | 3,750,973 / 5,842,231 = 64.2% | 40, 25.0% | 5,825,715 / 5,842,231 = 99.7% |
+   | 2012, units | 80, 12.5% | 1,744 / 3,397 = 51.3% | 40, 25.0% | 3,292 / 3,397 = 96.9% |
+   | 2013, revenue | 102, 9.8% | 7,298,360 / 16,349,836 = 44.6% | 42, 23.8% | 14,376,605 / 16,349,836 = 87.9% |
+   | 2013, units | 102, 9.8% | 24,509 / 52,823 = 46.4% | 42, 23.8% | 27,855 / 52,823 = 52.7% |
+
+### Inferences
+
+1. **In 2013 the ten largest products by units and the ten largest by revenue have none in common.** The first are Accessories and Clothing and the second are Bikes (observations 5 and 6). By category, Accessories have the largest share of units and Bikes the largest share of revenue (observation 1). The three largest subcategories also differ, but Road Bikes are fourth by units and Tires and Tubes fourth by revenue (section B). The ten largest models have none in common under the rule of decision 7.13, which keeps bike colours apart. This would not hold if colours were merged: `BK-M68B` and `BK-M68S` together have 1,249 + 1,204 = 2,453 units, above the tenth model (1,652).
+2. **In each year, several of the ten largest products by revenue are sizes of the same model.** The ten largest products belong to three models in 2011, four in 2012 and five in 2013 (observations 3 to 5). The rule counts the sizes of a bike as one model and its colours as separate models. The counts are not compared across years.
+3. **The helmet ranks first among the 2013 models by units when its three colours are counted as one model, but not when each colour is counted separately: an effect of how the source codes colours.** The source gives the helmet's three colours the same prefix and code (`HL-U509`, `HL-U509-B`, `HL-U509-R`), so the rule merges them (2,147 + 2,031 + 1,997 = 6,175 units). It codes bike colours inside the code, so the rule keeps them apart (decision 7.13). Taken one by one, the helmets rank 5, 7 and 9, below the water bottle (4,085 units).
+4. **The larger share of the ten largest models, compared with the ten largest products, is an effect of the grain.** The models of the ten largest products contain those products and any others of the same code, so the ten largest models cannot hold a smaller share. In 2013, N is 42 models against 102 products, and k / N is 23.8% against 9.8% (observation 7).
+
+### Hypotheses (not established)
+
+None. The section is descriptive.
+
+### Uncertainty
+
+* **The model rule follows the source coding.** The products of one code share one name stem (section A1), but the data has no model field that confirms they are one model for the business. A coarser bike grain that merges colours is possible and is not computed here, except for the one sum in Inference 1.
+* **Time on sale.** Months with sales are shown, but ranks and shares are not adjusted for them. A product sold in 12 months can still have started or ended within a month.
+* **Current product versions.** Category, subcategory and name are those of the current version (295 of 397 Silver rows). A product relaunched under a new number counts as a new product, and as a new model if its code changed (Q2).
+* **Currency.** Revenue sums amounts across countries and the currency is unknown (decision 7.11), so the revenue shares and ranks assume one unit. Units do not have this problem.
+* The results may reflect how the data was produced (Q2 found abrupt appearances of products in December 2012).
+
+### Needs additional data
+
+* A product master with the model, size and colour of each product, to replace the rule of decision 7.13.
+* The dates on which each product was on sale, to compare products over equal periods.
+* Documentation of the currency by country, to compare revenue shares without assuming one unit.
