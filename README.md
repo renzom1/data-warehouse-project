@@ -8,6 +8,19 @@ The project implements a Medallion architecture made up of Bronze, Silver and Go
 
 The project focuses on data integration, transformation and validation, dimensional modeling, surrogate keys, quality checks throughout the data flow, and a repeatable rebuild from the repository alone. Its current phase uses the validated Gold layer to answer business questions with SQL.
 
+## Key findings
+
+The analysis covers 2011 to 2013. Exact figures and their limits are in [`analysis/findings.md`](analysis/findings.md).
+
+* **Orders grew while the average order shrank.** From 2011 to 2013, orders went from 2,216 to 21,287 and revenue from 7 to 16 million (with a dip to 6 million in 2012), while the average order value fell from 3,193 to 768.
+* **In 2013, more than half of the orders contained no bike.** They were 54% of orders and less than 4% of revenue: 51 per order on average, against 1,624 for orders with a bike. This shift coincides with the fall in order value from 2012 to 2013, but does not account for all of it.
+* **No customer switches between orders with a bike and orders without one.** Customers who buy bikes often add accessories to the same order, but none of them placed an order without a bike.
+* **What sells most is not what brings in most revenue.** In 2013, accessories were 65% of units and 4% of revenue; bikes were 18% of units and 94% of revenue.
+* **The fall in order value is not a single-country effect.** It happened in all six countries, in both years.
+* **Gender and marital status show no common direction.** Compared within each country, the differences have mixed signs.
+
+These results describe the data and do not explain causes. The dataset is educational, its currency is unknown, and some patterns may come from how it was produced.
+
 ## Architecture
 
 The data flows as follows:
